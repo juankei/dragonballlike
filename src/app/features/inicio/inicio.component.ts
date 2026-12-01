@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-inicio',
-  styleUrl: './inicio.component.scss',
   templateUrl: './inicio.component.html',
+  styleUrls: ['./inicio.component.scss'],
 })
-export class InicioComponent {}
+export class InicioComponent {
+  private router = inject(Router);
+
+  comenzar() {
+    this.router.navigate(['/equipo']);
+  }
+}
