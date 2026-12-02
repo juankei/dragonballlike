@@ -10,6 +10,6 @@ export class InicioComponent {
   private router = inject(Router);
 
   comenzar() {
-    this.router.navigate(['/equipo']);
+    this.router.navigate(['/mundos']);
   }
 }
