@@ -1,0 +1,36 @@
+<main class="mundos">
+  <header class="barra">
+    <button class="btn-atras" (click)="atras()">ATRÁS</button>
+    <div class="titulo-barra">DRAGON BALL LIKE</div>
+  </header>
+
+  <section class="lista">
+    @for (m of mundos(); track m.id) {
+      <article
+        class="mundo"
+        [class.bloqueado]="!m.desbloqueadoPorDefecto"
+        [attr.aria-disabled]="!m.desbloqueadoPorDefecto"
+      >
+        <div class="mundo-imagen" [style.background-image]="fondo(m)">
+          <div class="mundo-nombre">
+            <strong>{{ m.nombre }}</strong>
+            <small>{{ m.etiqueta }}</small>
+          </div>
+          @if (!m.desbloqueadoPorDefecto) {
+            <span class="candado" aria-label="Bloqueado">🔒</span>
+          }
+        </div>
+
+        <ul class="mundo-stats">
+          <li><span>Victorias</span><b>0</b></li>
+          <li><span>Personajes</span><b>0/{{ m.personajesTotal }}</b></li>
+        </ul>
+
+        <div class="mundo-logros">
+          <span>LOGROS</span>
+          <b>0/{{ m.logrosTotal }}</b>
+        </div>
+      </article>
+    }
+  </section>
+</main>
