@@ -19,6 +19,12 @@ export class MundosComponent {
     return `url('${m.imagen}'), ${m.degradado}`;
   }
 
+  entrar(m: Mundo) {
+    if (!m.desbloqueadoPorDefecto) return;
+    // TODO: guardar el mundo elegido en PartidaService.
+    this.router.navigate(['/seleccion-personaje']);
+  }
+
   atras() {
     this.router.navigate(['/inicio']);
   }

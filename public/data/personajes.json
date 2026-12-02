@@ -1,0 +1,566 @@
+[
+  {
+    "id": "goku",
+    "nombre": "Goku",
+    "raza": "SAIYAN",
+    "clase": "EQUILIBRADO",
+    "nivel": 5,
+    "estrellas": 4,
+    "color": "#f97316",
+    "stats": {
+      "ps": 22,
+      "ataque": 12,
+      "ki": 12,
+      "defensa": 10,
+      "velocidad": 12
+    },
+    "movimientoInicial": {
+      "id": "kamehameha",
+      "nombre": "Kamehameha",
+      "categoria": "KI",
+      "potencia": 50,
+      "precision": 100,
+      "costeKi": 20,
+      "animacion": "ataque",
+      "descripcion": "La onda de energía de la Escuela Tortuga."
+    },
+    "animaciones": {
+      "idle": {
+        "src": "sprites/goku/idle.png",
+        "frames": 4,
+        "ancho": 49,
+        "alto": 51,
+        "anclaX": 22,
+        "anclaY": 50,
+        "fps": 7,
+        "loop": true
+      },
+      "correr": {
+        "src": "sprites/goku/correr.png",
+        "frames": 4,
+        "ancho": 59,
+        "alto": 41,
+        "anclaX": 20,
+        "anclaY": 40,
+        "fps": 10,
+        "loop": true
+      },
+      "dash": {
+        "src": "sprites/goku/dash.png",
+        "frames": 2,
+        "ancho": 69,
+        "alto": 40,
+        "anclaX": 35,
+        "anclaY": 39,
+        "fps": 10,
+        "loop": true
+      },
+      "salto": {
+        "src": "sprites/goku/salto.png",
+        "frames": 7,
+        "ancho": 55,
+        "alto": 64,
+        "anclaX": 21,
+        "anclaY": 63,
+        "fps": 10,
+        "loop": false
+      },
+      "defensa": {
+        "src": "sprites/goku/defensa.png",
+        "frames": 3,
+        "ancho": 46,
+        "alto": 51,
+        "anclaX": 22,
+        "anclaY": 50,
+        "fps": 8,
+        "loop": false
+      },
+      "golpe": {
+        "src": "sprites/goku/golpe.png",
+        "frames": 6,
+        "ancho": 69,
+        "alto": 54,
+        "anclaX": 22,
+        "anclaY": 53,
+        "fps": 12,
+        "loop": false
+      },
+      "patada": {
+        "src": "sprites/goku/patada.png",
+        "frames": 11,
+        "ancho": 70,
+        "alto": 57,
+        "anclaX": 28,
+        "anclaY": 56,
+        "fps": 12,
+        "loop": false
+      },
+      "barrido": {
+        "src": "sprites/goku/barrido.png",
+        "frames": 13,
+        "ancho": 72,
+        "alto": 60,
+        "anclaX": 33,
+        "anclaY": 59,
+        "fps": 14,
+        "loop": false
+      },
+      "ataque": {
+        "src": "sprites/goku/ataque.png",
+        "frames": 10,
+        "ancho": 105,
+        "alto": 60,
+        "anclaX": 22,
+        "anclaY": 59,
+        "fps": 10,
+        "loop": false
+      },
+      "proyectil": {
+        "src": "sprites/goku/proyectil.png",
+        "frames": 2,
+        "ancho": 49,
+        "alto": 22,
+        "anclaX": 1,
+        "anclaY": 21,
+        "fps": 12,
+        "loop": true
+      },
+      "dano": {
+        "src": "sprites/goku/dano.png",
+        "frames": 11,
+        "ancho": 92,
+        "alto": 58,
+        "anclaX": 43,
+        "anclaY": 57,
+        "fps": 12,
+        "loop": false
+      },
+      "aura": {
+        "src": "sprites/goku/aura.png",
+        "frames": 7,
+        "ancho": 98,
+        "alto": 82,
+        "anclaX": 49,
+        "anclaY": 81,
+        "fps": 10,
+        "loop": false
+      },
+      "victoria": {
+        "src": "sprites/goku/victoria.png",
+        "frames": 6,
+        "ancho": 44,
+        "alto": 58,
+        "anclaX": 21,
+        "anclaY": 57,
+        "fps": 8,
+        "loop": false
+      },
+      "derrota": {
+        "src": "sprites/goku/derrota.png",
+        "frames": 3,
+        "ancho": 58,
+        "alto": 53,
+        "anclaX": 22,
+        "anclaY": 52,
+        "fps": 6,
+        "loop": false
+      }
+    }
+  },
+  {
+    "id": "vegeta",
+    "nombre": "Vegeta",
+    "raza": "SAIYAN",
+    "clase": "OFENSIVO",
+    "nivel": 5,
+    "estrellas": 2,
+    "color": "#2563eb",
+    "stats": {
+      "ps": 20,
+      "ataque": 14,
+      "ki": 13,
+      "defensa": 9,
+      "velocidad": 11
+    },
+    "movimientoInicial": {
+      "id": "galick-ho",
+      "nombre": "Galick Ho",
+      "categoria": "KI",
+      "potencia": 55,
+      "precision": 95,
+      "costeKi": 25,
+      "animacion": "ataque",
+      "descripcion": "Una onda devastadora del príncipe de los Saiyans."
+    },
+    "animaciones": {
+      "idle": {
+        "src": "sprites/vegeta/idle.png",
+        "frames": 4,
+        "ancho": 40,
+        "alto": 52,
+        "anclaX": 20,
+        "anclaY": 51,
+        "fps": 7,
+        "loop": true
+      },
+      "defensa": {
+        "src": "sprites/vegeta/defensa.png",
+        "frames": 3,
+        "ancho": 34,
+        "alto": 52,
+        "anclaX": 15,
+        "anclaY": 51,
+        "fps": 8,
+        "loop": false
+      },
+      "correr": {
+        "src": "sprites/vegeta/correr.png",
+        "frames": 3,
+        "ancho": 59,
+        "alto": 43,
+        "anclaX": 25,
+        "anclaY": 42,
+        "fps": 10,
+        "loop": true
+      },
+      "dash": {
+        "src": "sprites/vegeta/dash.png",
+        "frames": 2,
+        "ancho": 59,
+        "alto": 27,
+        "anclaX": 22,
+        "anclaY": 26,
+        "fps": 10,
+        "loop": true
+      },
+      "golpe": {
+        "src": "sprites/vegeta/golpe.png",
+        "frames": 3,
+        "ancho": 52,
+        "alto": 48,
+        "anclaX": 19,
+        "anclaY": 47,
+        "fps": 12,
+        "loop": false
+      },
+      "patada": {
+        "src": "sprites/vegeta/patada.png",
+        "frames": 7,
+        "ancho": 63,
+        "alto": 54,
+        "anclaX": 21,
+        "anclaY": 53,
+        "fps": 12,
+        "loop": false
+      },
+      "barrido": {
+        "src": "sprites/vegeta/barrido.png",
+        "frames": 7,
+        "ancho": 56,
+        "alto": 61,
+        "anclaX": 19,
+        "anclaY": 60,
+        "fps": 12,
+        "loop": false
+      },
+      "combo": {
+        "src": "sprites/vegeta/combo.png",
+        "frames": 12,
+        "ancho": 66,
+        "alto": 61,
+        "anclaX": 24,
+        "anclaY": 60,
+        "fps": 14,
+        "loop": false
+      },
+      "rafaga": {
+        "src": "sprites/vegeta/rafaga.png",
+        "frames": 6,
+        "ancho": 49,
+        "alto": 48,
+        "anclaX": 21,
+        "anclaY": 47,
+        "fps": 12,
+        "loop": false
+      },
+      "proyectil": {
+        "src": "sprites/vegeta/proyectil.png",
+        "frames": 5,
+        "ancho": 42,
+        "alto": 53,
+        "anclaX": 1,
+        "anclaY": 52,
+        "fps": 12,
+        "loop": true
+      },
+      "salto": {
+        "src": "sprites/vegeta/salto.png",
+        "frames": 7,
+        "ancho": 42,
+        "alto": 58,
+        "anclaX": 16,
+        "anclaY": 57,
+        "fps": 10,
+        "loop": false
+      },
+      "aura": {
+        "src": "sprites/vegeta/aura.png",
+        "frames": 7,
+        "ancho": 92,
+        "alto": 84,
+        "anclaX": 46,
+        "anclaY": 83,
+        "fps": 10,
+        "loop": false
+      },
+      "dano": {
+        "src": "sprites/vegeta/dano.png",
+        "frames": 15,
+        "ancho": 82,
+        "alto": 54,
+        "anclaX": 43,
+        "anclaY": 53,
+        "fps": 12,
+        "loop": false
+      },
+      "victoria": {
+        "src": "sprites/vegeta/victoria.png",
+        "frames": 6,
+        "ancho": 32,
+        "alto": 61,
+        "anclaX": 15,
+        "anclaY": 60,
+        "fps": 8,
+        "loop": false
+      },
+      "derrota": {
+        "src": "sprites/vegeta/derrota.png",
+        "frames": 5,
+        "ancho": 35,
+        "alto": 56,
+        "anclaX": 18,
+        "anclaY": 55,
+        "fps": 6,
+        "loop": false
+      },
+      "ataque": {
+        "src": "sprites/vegeta/ataque.png",
+        "frames": 14,
+        "ancho": 97,
+        "alto": 65,
+        "anclaX": 15,
+        "anclaY": 64,
+        "fps": 10,
+        "loop": false
+      },
+      "onda": {
+        "src": "sprites/vegeta/onda.png",
+        "frames": 6,
+        "ancho": 66,
+        "alto": 65,
+        "anclaX": 1,
+        "anclaY": 64,
+        "fps": 12,
+        "loop": true
+      }
+    }
+  },
+  {
+    "id": "piccolo",
+    "nombre": "Piccolo",
+    "raza": "NAMEKIANO",
+    "clase": "DEFENSIVO",
+    "nivel": 5,
+    "estrellas": 1,
+    "color": "#16a34a",
+    "stats": {
+      "ps": 24,
+      "ataque": 11,
+      "ki": 11,
+      "defensa": 13,
+      "velocidad": 9
+    },
+    "movimientoInicial": {
+      "id": "onda-explosiva",
+      "nombre": "Onda Explosiva",
+      "categoria": "KI",
+      "potencia": 45,
+      "precision": 100,
+      "costeKi": 15,
+      "animacion": "ataque",
+      "descripcion": "Una ráfaga de energía demoníaca lanzada con la palma."
+    },
+    "animaciones": {
+      "idle": {
+        "src": "sprites/piccolo/idle.png",
+        "frames": 4,
+        "ancho": 56,
+        "alto": 50,
+        "anclaX": 23,
+        "anclaY": 49,
+        "fps": 7,
+        "loop": true
+      },
+      "defensa": {
+        "src": "sprites/piccolo/defensa.png",
+        "frames": 3,
+        "ancho": 52,
+        "alto": 49,
+        "anclaX": 25,
+        "anclaY": 48,
+        "fps": 8,
+        "loop": false
+      },
+      "correr": {
+        "src": "sprites/piccolo/correr.png",
+        "frames": 4,
+        "ancho": 72,
+        "alto": 41,
+        "anclaX": 34,
+        "anclaY": 40,
+        "fps": 10,
+        "loop": true
+      },
+      "dash": {
+        "src": "sprites/piccolo/dash.png",
+        "frames": 2,
+        "ancho": 89,
+        "alto": 53,
+        "anclaX": 32,
+        "anclaY": 52,
+        "fps": 10,
+        "loop": true
+      },
+      "golpe": {
+        "src": "sprites/piccolo/golpe.png",
+        "frames": 5,
+        "ancho": 86,
+        "alto": 56,
+        "anclaX": 23,
+        "anclaY": 55,
+        "fps": 12,
+        "loop": false
+      },
+      "rayo": {
+        "src": "sprites/piccolo/rayo.png",
+        "frames": 7,
+        "ancho": 59,
+        "alto": 57,
+        "anclaX": 22,
+        "anclaY": 56,
+        "fps": 12,
+        "loop": false
+      },
+      "patada": {
+        "src": "sprites/piccolo/patada.png",
+        "frames": 6,
+        "ancho": 63,
+        "alto": 73,
+        "anclaX": 23,
+        "anclaY": 72,
+        "fps": 12,
+        "loop": false
+      },
+      "ataque": {
+        "src": "sprites/piccolo/ataque.png",
+        "frames": 12,
+        "ancho": 185,
+        "alto": 85,
+        "anclaX": 22,
+        "anclaY": 84,
+        "fps": 10,
+        "loop": false
+      },
+      "bola": {
+        "src": "sprites/piccolo/bola.png",
+        "frames": 12,
+        "ancho": 93,
+        "alto": 93,
+        "anclaX": 26,
+        "anclaY": 92,
+        "fps": 12,
+        "loop": false
+      },
+      "proyectil": {
+        "src": "sprites/piccolo/proyectil.png",
+        "frames": 2,
+        "ancho": 36,
+        "alto": 36,
+        "anclaX": 1,
+        "anclaY": 35,
+        "fps": 12,
+        "loop": true
+      },
+      "brazo": {
+        "src": "sprites/piccolo/brazo.png",
+        "frames": 10,
+        "ancho": 159,
+        "alto": 57,
+        "anclaX": 26,
+        "anclaY": 56,
+        "fps": 12,
+        "loop": false
+      },
+      "electrico": {
+        "src": "sprites/piccolo/electrico.png",
+        "frames": 12,
+        "ancho": 129,
+        "alto": 62,
+        "anclaX": 25,
+        "anclaY": 61,
+        "fps": 12,
+        "loop": false
+      },
+      "salto": {
+        "src": "sprites/piccolo/salto.png",
+        "frames": 6,
+        "ancho": 51,
+        "alto": 68,
+        "anclaX": 20,
+        "anclaY": 67,
+        "fps": 10,
+        "loop": false
+      },
+      "dano": {
+        "src": "sprites/piccolo/dano.png",
+        "frames": 15,
+        "ancho": 102,
+        "alto": 69,
+        "anclaX": 45,
+        "anclaY": 68,
+        "fps": 12,
+        "loop": false
+      },
+      "aura": {
+        "src": "sprites/piccolo/aura.png",
+        "frames": 7,
+        "ancho": 107,
+        "alto": 82,
+        "anclaX": 53,
+        "anclaY": 81,
+        "fps": 10,
+        "loop": false
+      },
+      "victoria": {
+        "src": "sprites/piccolo/victoria.png",
+        "frames": 9,
+        "ancho": 67,
+        "alto": 66,
+        "anclaX": 31,
+        "anclaY": 65,
+        "fps": 8,
+        "loop": false
+      },
+      "derrota": {
+        "src": "sprites/piccolo/derrota.png",
+        "frames": 4,
+        "ancho": 45,
+        "alto": 48,
+        "anclaX": 26,
+        "anclaY": 47,
+        "fps": 6,
+        "loop": false
+      }
+    }
+  }
+]
