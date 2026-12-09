@@ -20,29 +20,42 @@
 
     <svg class="caminos" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       @for (a of aristas(); track $index) {
-        @if (a.disponible) {
-          <g class="camino-activo">
-            @for (capa of ['halo', 'borde', 'nucleo']; track capa) {
-              <line [class]="capa" [attr.x1]="a.x1" [attr.y1]="a.y1" [attr.x2]="a.x2" [attr.y2]="a.y2" vector-effect="non-scaling-stroke" />
-            }
-          </g>
-        } @else {
-          <line class="camino" [attr.x1]="a.x1" [attr.y1]="a.y1" [attr.x2]="a.x2" [attr.y2]="a.y2" vector-effect="non-scaling-stroke" />
+        @switch (a.estado) {
+          @case ('disponible') {
+            <g class="camino-activo">
+              @for (capa of ['halo', 'borde', 'nucleo']; track capa) {
+                <line [class]="capa" [attr.x1]="a.x1" [attr.y1]="a.y1" [attr.x2]="a.x2" [attr.y2]="a.y2" vector-effect="non-scaling-stroke" />
+              }
+            </g>
+          }
+          @case ('recorrida') {
+            <line class="camino-recorrido" [attr.x1]="a.x1" [attr.y1]="a.y1" [attr.x2]="a.x2" [attr.y2]="a.y2" vector-effect="non-scaling-stroke" />
+          }
+          @default {
+            <line class="camino" [attr.x1]="a.x1" [attr.y1]="a.y1" [attr.x2]="a.x2" [attr.y2]="a.y2" vector-effect="non-scaling-stroke" />
+          }
         }
       }
     </svg>
+
+    <!-- Punto de salida: cuando te vas, queda marcado como en PokeLike. -->
+    @if (actual() !== inicio().id) {
+      <span class="salida" [style.left.%]="inicio().x" [style.top.%]="inicio().y" aria-label="Inicio">✓</span>
+    }
 
     @for (n of nodos(); track n.id) {
       @let i = infoDe(n);
       <button
         type="button"
-        class="nodo"
         [class]="'nodo tipo-' + n.tipo"
         [class.disponible]="disponibles().has(n.id)"
+        [class.visitado]="recorrido().has(n.id)"
+        [class.actual]="actual() === n.id"
         [class.combate]="i.combate"
         [style.left.%]="n.x"
         [style.top.%]="n.y"
         [attr.aria-label]="i.nombre"
+        [attr.aria-disabled]="!disponibles().has(n.id)"
         (click)="visitar(n)"
       >
         @if (i.sprite) {
@@ -58,22 +71,19 @@
     }
 
     @if (personaje(); as p) {
-      <div class="jugador" [style.left.%]="mapa().filas[0][0].x" [style.top.%]="mapa().filas[0][0].y">
+      <div class="jugador" [style.left.%]="nodoActual().x" [style.top.%]="nodoActual().y">
         <app-sprite [animacion]="p.animaciones['idle']" [escala]="1" />
       </div>
     }
+
+    @if (enObras(); as info) {
+      <app-aviso titulo="WORK IN PROGRESS" boton="CONTINUAR" (cerrar)="cerrarAviso()">
+        <b>{{ info.nombre }}</b> todavía está en construcción.
+      </app-aviso>
+    }
   </section>
 
-  <aside class="panel objetos">
-    <h2>OBJETOS</h2>
-    <p>Bolsa vacía</p>
-    <h2>BOLAS DE DRAGÓN</h2>
-    <ul class="bolas">
-      @for (b of bolas; track b) {
-        <li></li>
-      }
-    </ul>
-  </aside>
+  <app-panel-objetos class="panel" />
 
   @if (video(); as src) {
     <app-video-overlay [src]="src" (terminado)="finVideo()" />

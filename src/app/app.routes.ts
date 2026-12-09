@@ -5,6 +5,7 @@ import { MapaComponent } from './features/mapa/mapa.component';
 import { MundosComponent } from './features/mundos/mundos.component';
 import { SeleccionPersonaje } from './features/seleccion-personaje/seleccion-personaje';
 import { BatallaComponent } from './features/batalla/batalla.component';
+import { ObjetoEncontradoComponent } from './features/objeto/objeto-encontrado.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'inicio', pathMatch: 'full' },
@@ -14,5 +15,6 @@ export const routes: Routes = [
   { path: 'mundos', component: MundosComponent },
   { path: 'seleccion-personaje', component: SeleccionPersonaje },
   { path: 'batalla', component: BatallaComponent },
+  { path: 'objeto', component: ObjetoEncontradoComponent },
   { path: '**', redirectTo: 'inicio' },
 ];

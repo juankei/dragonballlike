@@ -71,7 +71,9 @@ export class SeleccionPersonaje {
   }
 
   empezar(): void {
-    if (this.seleccionado()) this.router.navigate(['/mapa']);
+    if (!this.seleccionado()) return;
+    this.partida.nuevaPartida();
+    this.router.navigate(['/mapa']);
   }
 
   atras(): void {

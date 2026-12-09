@@ -1,0 +1,19 @@
+<main class="objeto">
+  <h1 class="titulo">¡Objeto encontrado!</h1>
+  <p class="subtitulo">Elige un objeto para quedártelo</p>
+
+  <section class="opciones">
+    @for (o of opciones(); track o.id) {
+      <button type="button" class="tarjeta" (click)="elegir(o)">
+        <img [src]="o.icono" [alt]="" />
+        <strong>{{ o.nombre }}</strong>
+        <span class="descripcion">{{ o.descripcion }}</span>
+        <span class="tipo" [class.usable]="o.tipo === 'usable'">
+          {{ o.tipo === 'usable' ? 'OBJETO USABLE' : 'EQUIPABLE' }}
+        </span>
+      </button>
+    }
+  </section>
+
+  <button type="button" class="btn-saltar" (click)="saltar()">SALTAR</button>
+</main>
