@@ -1,81 +1,167 @@
+$borde: #1f1f1f;
+
 .inicio {
-  background-image: url('/public/images/fondos/inicio.jpg');
-  background-size: cover;
-  background-position: center;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
+  min-height: 100vh;
+  padding: 48px 24px 20px;
+  box-sizing: border-box;
+  font-family: 'Press Start 2P', monospace;
   text-align: center;
-  padding: 24px;
+}
 
-  .titulo {
-    font-family: 'Bangers', system-ui, sans-serif;
-    font-size: clamp(3rem, 10vw, 6rem);
-    letter-spacing: 4px;
-    margin: 0;
-    color: #fbbf24;
-    -webkit-text-stroke: 3px #c2410c;
-    paint-order: stroke fill;
-    text-shadow: 0 6px 0 #7c2d12, 0 0 30px rgba(245, 158, 11, 0.6);
-    animation: entrada 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) backwards,
-      flotar 3s ease-in-out 0.8s infinite;
+.cabecera {
+  animation: entrada 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
 
-    span { color: #f97316; }
+.logo {
+  margin: 0;
+
+  img {
+    display: block;
+    width: clamp(300px, 44vw, 620px);
+    height: auto;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 6px 0 #0006);
+    animation: flotar 3s ease-in-out 0.7s infinite;
+  }
+}
+
+.subtitulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 26px 0 0;
+  font-size: clamp(9px, 1vw, 12px);
+  color: #fbbf24;
+  text-shadow: 2px 2px 0 $borde;
+
+  // Líneas a los lados, como en PokeLike.
+  &::before,
+  &::after {
+    content: '';
+    width: clamp(40px, 8vw, 110px);
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #fbbf24);
   }
 
-  .subtitulo {
-    font-family: 'Bangers', system-ui, sans-serif;
-    font-size: clamp(1.2rem, 3vw, 1.8rem);
-    letter-spacing: 2px;
-    margin: 0 0 24px;
-    color: #fde68a;
-    -webkit-text-stroke: 1px #7c2d12;
-    paint-order: stroke fill;
-    text-shadow: 0 3px 0 #7c2d12;
-    animation: aparecer 0.8s ease-out 0.5s backwards;
+  &::after { transform: scaleX(-1); }
+
+  .sep { color: #fde68a; opacity: 0.6; }
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  margin: auto 0;
+  padding: 40px 0;
+  animation: aparecer 0.6s ease-out 0.5s backwards;
+}
+
+.btn-jugar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  isolation: isolate;
+  padding: 24px 58px 24px 30px;
+  font: inherit;
+  font-size: clamp(20px, 2.2vw, 28px);
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 3px 3px 0 #7c2d12;
+  background: linear-gradient(#fbbf24 0 50%, #f97316 50%);
+  border: 4px solid $borde;
+  box-shadow:
+    inset 0 4px 0 #fde68a,
+    inset 0 -5px 0 #c2410c,
+    6px 6px 0 $borde;
+  transition: translate 0.08s, box-shadow 0.08s;
+
+  // Aura de ki detrás del botón.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -26px -40px;
+    z-index: -1;
+    background: radial-gradient(closest-side, #fbbf24aa, #f9731633 60%, transparent);
+    animation: aura 1.6s ease-in-out infinite;
   }
 
-  .boton {
-    font-family: 'Bangers', system-ui, sans-serif;
-    font-size: 1.8rem;
-    letter-spacing: 3px;
-    padding: 12px 48px;
-    border: 4px solid #7c2d12;
-    border-radius: 999px;
-    background: linear-gradient(#fbbf24, #f97316);
-    color: #7c2d12;
-    text-shadow: 0 2px 0 #fde68a;
-    box-shadow: 0 6px 0 #7c2d12;
-    transition: transform 0.15s;
-    animation: aparecer 0.8s ease-out 0.9s backwards,
-      pulso 1.6s ease-in-out 1.7s infinite;
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    translate: -2px -2px;
+    box-shadow:
+      inset 0 4px 0 #fde68a,
+      inset 0 -5px 0 #c2410c,
+      8px 8px 0 $borde;
 
-    &:hover { transform: scale(1.08) rotate(-2deg); }
-    &:active { transform: translateY(4px) scale(0.98); }
+    &::before { inset: -34px -52px; }
   }
+
+  &:active {
+    translate: 4px 4px;
+    box-shadow:
+      inset 0 4px 0 #fde68a,
+      inset 0 -5px 0 #c2410c,
+      2px 2px 0 $borde;
+  }
+}
+
+// Bola de dragón de 4 estrellas.
+.bola {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font: 16px/1 sans-serif;
+  color: #dc2626;
+  text-shadow: none;
+  background: radial-gradient(circle at 34% 30%, #fff8 0 4px, transparent 5px), #f59e0b;
+  border: 3px solid #9a3412;
+  border-radius: 50%;
+  box-shadow: inset -4px -4px 0 #ea580c;
+}
+
+.pista {
+  margin: 0;
+  font-size: 9px;
+  color: #fde68a;
+  text-shadow: 2px 2px 0 $borde;
+  animation: parpadeo 1.2s steps(2, jump-none) infinite;
+}
+
+.pie {
+  max-width: 640px;
+  font-size: 7px;
+  line-height: 1.8;
+  color: #cbd5e1;
+  opacity: 0.75;
 }
 
 @keyframes entrada {
-  from { opacity: 0; transform: scale(0.4) translateY(-40px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; transform: scale(0.5) translateY(-40px); }
 }
 
 @keyframes flotar {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-8px); }
 }
 
 @keyframes aparecer {
   from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: none; }
 }
 
-@keyframes pulso {
-  0%, 100% { box-shadow: 0 6px 0 #7c2d12, 0 0 0 0 rgba(251, 191, 36, 0.7); }
-  50% { box-shadow: 0 6px 0 #7c2d12, 0 0 0 18px rgba(251, 191, 36, 0); }
+@keyframes aura {
+  50% { opacity: 0.4; transform: scale(0.94); }
+}
+
+@keyframes parpadeo {
+  to { opacity: 0.25; }
 }
 
 @media (prefers-reduced-motion: reduce) {

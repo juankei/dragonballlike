@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { MapaGenerado, TipoNodo } from '../models/mapa.model';
-import { MapaService } from './mapa.service';
+import { ESTRUCTURA, MapaService } from './mapa.service';
 
 /** Aleatorio con semilla para que los tests sean reproducibles. */
 function semilla(s: number) {
@@ -19,6 +19,15 @@ describe('MapaService', () => {
   beforeEach(() => {
     service = TestBed.inject(MapaService);
     if (!mapas.length) for (let i = 1; i <= 300; i++) mapas.push(service.generar('tierra', semilla(i)));
+  });
+
+  it('siempre tiene la misma estructura y las mismas conexiones', () => {
+    const forma = (m: MapaGenerado) =>
+      JSON.stringify(m.filas.map((f) => f.map((n) => [n.x, n.y, n.hijos])));
+    for (const m of mapas) {
+      expect(m.filas.map((f) => f.length)).toEqual(ESTRUCTURA);
+      expect(forma(m)).toBe(forma(mapas[0]));
+    }
   });
 
   it('tiene un inicio abajo y a Vegeta arriba', () => {
@@ -51,6 +60,11 @@ describe('MapaService', () => {
       expect(padres.length).toBe(1);
       expect(padres[0].tipo).toBe('saibaman');
     }
+  });
+
+  it('cambia el contenido de los nodos entre partidas', () => {
+    const contenido = (m: MapaGenerado) => Object.values(m.nodos).map((n) => n.tipo).join();
+    expect(new Set(mapas.map(contenido)).size).toBeGreaterThan(250);
   });
 
   it('todos los nodos tienen entrada y salida', () => {
