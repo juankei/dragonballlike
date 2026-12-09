@@ -1,4 +1,7 @@
 .inicio {
+  background-image: url('/public/images/fondos/inicio.jpg');
+  background-size: cover;
+  background-position: center;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
