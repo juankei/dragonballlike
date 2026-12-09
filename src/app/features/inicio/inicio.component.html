@@ -1,5 +1,26 @@
 <main class="inicio">
-  <h1 class="titulo">Dragon Ball <span>Like</span></h1>
-  <p class="subtitulo">Forma tu equipo, elige tu camino y sobrevive.</p>
-  <button class="boton" (click)="comenzar()">Comenzar a jugar</button>
+  <header class="cabecera">
+    <h1 class="logo">
+      <img src="images/RogueBall.png" alt="RogueBall" />
+    </h1>
+
+    <p class="subtitulo">
+      <span>Rogueball</span>
+      <span class="sep" aria-hidden="true">|</span>
+      <span>v{{ version }}</span>
+    </p>
+  </header>
+
+  <section class="menu">
+    <button class="btn-jugar" (click)="comenzar()">
+      <span class="bola" aria-hidden="true">★</span>
+      JUGAR
+    </button>
+    <p class="pista">Pulsa ENTER para empezar</p>
+  </section>
+
+  <footer class="pie">
+    Proyecto de fans sin ánimo de lucro. No está afiliado ni respaldado por Bird Studio,
+    Shueisha ni Toei Animation. Dragon Ball y sus personajes pertenecen a sus respectivos dueños.
+  </footer>
 </main>
