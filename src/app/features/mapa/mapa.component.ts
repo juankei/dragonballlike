@@ -7,6 +7,7 @@ import { DatosService } from '../../core/services/datos.service';
 import { MapaService } from '../../core/services/mapa.service';
 import { PartidaService } from '../../core/services/partida.service';
 import { SpriteComponent } from '../../shared/components/sprite/sprite.component';
+import { VideoOverlayComponent } from '../../shared/components/video-overlay/video-overlay.component';
 
 interface Arista {
   x1: number;
@@ -22,8 +23,11 @@ const FONDOS: Record<string, string> = {
   tierra: 'images/mapas/tierra.png',
 };
 
+/** Vídeo que se reproduce al entrar en la cápsula de recuperación (dura 1 minuto). */
+const VIDEO_RECUPERACION = 'video/video.mp4';
+
 @Component({
-  imports: [SpriteComponent],
+  imports: [SpriteComponent, VideoOverlayComponent],
   selector: 'app-mapa',
   styleUrl: './mapa.component.scss',
   templateUrl: './mapa.component.html',
@@ -72,9 +76,21 @@ export class MapaComponent {
     return INFO_NODOS[n.tipo];
   }
 
+  /** Vídeo que se está reproduciendo a pantalla completa (null si no hay ninguno). */
+  readonly video = signal<string | null>(null);
+
   visitar(n: NodoMapa): void {
     if (!this.disponibles().has(n.id)) return;
+    if (n.tipo === 'recuperacion') {
+      this.video.set(VIDEO_RECUPERACION);
+      return;
+    }
     // TODO: moverse al nodo y abrir su evento (combate, tienda, entrenamiento...).
+  }
+
+  finVideo(): void {
+    this.video.set(null);
+    // TODO: recuperar todos los PS del equipo cuando exista el sistema de PS.
   }
 
   atras(): void {

@@ -74,4 +74,8 @@
       }
     </ul>
   </aside>
+
+  @if (video(); as src) {
+    <app-video-overlay [src]="src" (terminado)="finVideo()" />
+  }
 </main>
