@@ -6,18 +6,25 @@
 
   <section class="lista">
     @for (m of mundos(); track m.id) {
+      @let bloqueado = !m.desbloqueadoPorDefecto;
       <article
         class="mundo"
-        [class.bloqueado]="!m.desbloqueadoPorDefecto"
-        [attr.aria-disabled]="!m.desbloqueadoPorDefecto"
+        role="button"
+        [class.bloqueado]="bloqueado"
+        [attr.tabindex]="bloqueado ? -1 : 0"
+        [attr.aria-disabled]="bloqueado"
+        [attr.aria-label]="m.nombre + (bloqueado ? ' (bloqueado)' : '')"
+        (click)="entrar(m)"
+        (keydown.enter)="entrar(m)"
+        (keydown.space)="$event.preventDefault(); entrar(m)"
       >
         <div class="mundo-imagen" [style.background-image]="fondo(m)">
           <div class="mundo-nombre">
             <strong>{{ m.nombre }}</strong>
             <small>{{ m.etiqueta }}</small>
           </div>
-          @if (!m.desbloqueadoPorDefecto) {
-            <span class="candado" aria-label="Bloqueado">🔒</span>
+          @if (bloqueado) {
+            <img class="candado" src="images/candadoDB.png" alt="Bloqueado" />
           }
         </div>
 

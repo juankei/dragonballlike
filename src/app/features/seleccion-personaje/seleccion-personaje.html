@@ -1,1 +1,84 @@
-<h1>NIGGER</h1>
+<main class="seleccion">
+  <header class="barra">
+    <button class="btn-atras" (click)="atras()">ATRÁS</button>
+    <div class="titulo-barra">DRAGON BALL LIKE</div>
+  </header>
+
+  <h1 class="titulo">¡Elige tu guerrero!</h1>
+
+  <section class="tarjetas">
+    @for (p of personajes(); track p.id) {
+      @let mov = p.movimientoInicial;
+      @let accion = enAccion().has(p.id);
+      <article
+        class="tarjeta"
+        role="button"
+        tabindex="0"
+        [class.elegida]="seleccionado() === p.id"
+        [attr.aria-pressed]="seleccionado() === p.id"
+        [attr.aria-label]="'Elegir a ' + p.nombre"
+        [style.--acento]="p.color"
+        (mouseenter)="lanzarMovimiento(p)"
+        (click)="elegir(p)"
+        (keydown.enter)="elegir(p)"
+        (keydown.space)="$event.preventDefault(); elegir(p)"
+      >
+        <span class="bola" aria-hidden="true">
+          @for (e of estrellas(p); track $index) {
+            <i>★</i>
+          }
+        </span>
+
+        <div class="escenario" [class.atacando]="accion">
+          <app-sprite
+            class="luchador"
+            [animacion]="animacionDe(p)"
+            [escala]="2"
+            [reproduccion]="accion ? reproduccion() : 0"
+            (terminada)="alTerminar(p)"
+          />
+        </div>
+
+        <h2 class="nombre">{{ p.nombre }}</h2>
+        <p class="nivel">Nv. {{ p.nivel }}</p>
+
+        <div class="etiquetas">
+          <span class="etiqueta raza">{{ p.raza }}</span>
+          <span class="etiqueta clase">{{ p.clase }}</span>
+        </div>
+
+        <ul class="stats">
+          @for (s of stats; track s.clave) {
+            <li>
+              <span>{{ s.etiqueta }}</span>
+              <span class="barra-stat"><i [style.width.%]="porcentaje(p.stats[s.clave])"></i></span>
+              <b>{{ p.stats[s.clave] }}</b>
+            </li>
+          }
+        </ul>
+
+        <div class="ps">
+          <span class="ps-barra"><i></i></span>
+          <small>{{ p.stats.ps }}/{{ p.stats.ps }}</small>
+        </div>
+
+        <div class="movimiento" [title]="mov.descripcion">
+          <strong>{{ mov.nombre }}</strong>
+          <div class="mov-info">
+            <span class="cat" [class.ki]="mov.categoria === 'KI'">
+              {{ mov.categoria === 'KI' ? 'KI' : 'FÍSICO' }}
+            </span>
+            <span class="dato">{{ mov.potencia }} POT</span>
+            <span class="dato">-{{ mov.costeKi }} KI</span>
+          </div>
+        </div>
+      </article>
+    }
+  </section>
+
+  <div class="acciones">
+    <button class="btn-empezar" [disabled]="!seleccionado()" (click)="empezar()">
+      {{ seleccionado() ? '¡A LA AVENTURA!' : 'ELIGE UN GUERRERO' }}
+    </button>
+  </div>
+</main>
