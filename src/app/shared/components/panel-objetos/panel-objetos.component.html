@@ -1,0 +1,28 @@
+<h2>OBJETOS</h2>
+@if (bolsa().length) {
+  <ul class="bolsa">
+    @for (b of bolsa(); track b.objeto.id) {
+      <li tabindex="0">
+        <img [src]="b.objeto.icono" [alt]="b.objeto.nombre" />
+        @if (b.cantidad > 1) {
+          <span class="cantidad">x{{ b.cantidad }}</span>
+        }
+        <span class="info">
+          <b>{{ b.objeto.nombre }}</b>
+          {{ b.objeto.descripcion }}
+        </span>
+      </li>
+    }
+  </ul>
+} @else {
+  <p>Bolsa vacía</p>
+}
+
+<h2>BOLAS DE DRAGÓN</h2>
+<ul class="bolas">
+  @for (b of bolas; track b) {
+    <li [class.conseguida]="conseguidas().has(b)">
+      <img [src]="'images/bolas/' + b + '.png'" [alt]="'Bola de ' + b + (b === 1 ? ' estrella' : ' estrellas')" />
+    </li>
+  }
+</ul>
