@@ -60,21 +60,6 @@ $crema: #e8e4d4;
   i { display: block; height: 100%; background: #22c55e; }
 }
 
-.bolas {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    aspect-ratio: 1;
-    border: 2px solid #d6d3d1;
-    border-radius: 50%;
-  }
-}
-
 .mapa {
   position: relative;
   flex: none;
@@ -114,6 +99,13 @@ $crema: #e8e4d4;
     opacity: 0.55;
   }
 
+  // Camino ya recorrido: continuo y oscuro.
+  .camino-recorrido {
+    stroke: #1c1917;
+    stroke-width: 3.5;
+    opacity: 0.85;
+  }
+
   // Caminos disponibles: continuos, dorados y con un brillo suave.
   .camino-activo {
     .halo { stroke: #fbbf24; stroke-width: 9; opacity: 0.22; }
@@ -149,6 +141,15 @@ $crema: #e8e4d4;
   &:hover .tooltip { display: block; }
 
   &.disponible { cursor: pointer; }
+  &:not(.disponible):hover { scale: 1.05; }
+
+  // Ya visitado: oscurecido, como en PokeLike.
+  &.visitado img,
+  &.visitado .enemigo { filter: brightness(0.4) saturate(0.5); }
+
+  // Donde estás ahora lo ocupa tu personaje.
+  &.actual img,
+  &.actual .enemigo { opacity: 0; }
 
   &.tipo-jefe { width: 80px; height: 90px; }
   &.tipo-jefe .enemigo { top: 90%; }
@@ -197,3 +198,21 @@ $crema: #e8e4d4;
   .pantalla { flex-direction: column; align-items: center; padding-top: 70px; }
   .panel { width: min(100%, 420px); box-sizing: border-box; }
 }
+
+.jugador { transition: left 0.35s steps(6), top 0.35s steps(6); }
+
+.salida {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  translate: -50% -50%;
+  font: 16px/1 sans-serif;
+  color: #fff;
+  background: #1e293b;
+  border: 3px solid #475569;
+  border-radius: 50%;
+}
+
