@@ -84,4 +84,8 @@
   </section>
 
   <app-panel-objetos class="panel" />
+
+  @if (video(); as src) {
+    <app-video-overlay [src]="src" (terminado)="finVideo()" />
+  }
 </main>

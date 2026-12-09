@@ -8,6 +8,7 @@ import { PartidaService } from '../../core/services/partida.service';
 import { AvisoComponent } from '../../shared/components/aviso/aviso.component';
 import { PanelObjetosComponent } from '../../shared/components/panel-objetos/panel-objetos.component';
 import { SpriteComponent } from '../../shared/components/sprite/sprite.component';
+import { VideoOverlayComponent } from '../../shared/components/video-overlay/video-overlay.component';
 
 type EstadoArista = 'recorrida' | 'disponible' | 'bloqueada';
 
@@ -24,8 +25,11 @@ const FONDOS: Record<string, string> = {
   tierra: 'images/mapas/tierra.png',
 };
 
+/** Vídeo que se reproduce al entrar en la cápsula de recuperación (dura 1 minuto). */
+const VIDEO_RECUPERACION = 'video/video.mp4';
+
 @Component({
-  imports: [SpriteComponent, PanelObjetosComponent, AvisoComponent],
+  imports: [SpriteComponent, PanelObjetosComponent, AvisoComponent, VideoOverlayComponent],
   selector: 'app-mapa',
   styleUrl: './mapa.component.scss',
   templateUrl: './mapa.component.html',
@@ -83,11 +87,17 @@ export class MapaComponent {
     return INFO_NODOS[n.tipo];
   }
 
+  /** Vídeo que se está reproduciendo a pantalla completa (null si no hay ninguno). */
+  readonly video = signal<string | null>(null);
+
   visitar(n: NodoMapa): void {
     if (!this.partida.mover(n.id)) return;
     switch (n.tipo) {
       case 'objeto':
         this.router.navigate(['/objeto']);
+        break;
+      case 'recuperacion':
+        this.video.set(VIDEO_RECUPERACION);
         break;
       default:
         this.enObras.set(INFO_NODOS[n.tipo]);
@@ -97,6 +107,12 @@ export class MapaComponent {
   cerrarAviso(): void {
     this.enObras.set(null);
     this.partida.resolverEvento();
+  }
+
+  finVideo(): void {
+    this.video.set(null);
+    this.partida.resolverEvento();
+    // TODO: recuperar todos los PS del equipo cuando exista el sistema de PS.
   }
 
   atras(): void {

@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Vídeo original sin recortar (pesa demasiado para el repo)
+/public/video/video-original.mp4
