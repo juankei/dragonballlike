@@ -1,1 +1,77 @@
-<p>mapa works!</p>
+<main class="pantalla">
+  <button class="btn-atras" (click)="atras()">ATRÁS</button>
+
+  <aside class="panel equipo">
+    <h2>EQUIPO</h2>
+    @if (personaje(); as p) {
+      <div class="miembro">
+        <div class="mini">
+          <app-sprite [animacion]="p.animaciones['idle']" [escala]="1" />
+        </div>
+        <strong>{{ p.nombre }}</strong>
+        <small>Nv. {{ p.nivel }}</small>
+        <span class="ps"><i></i></span>
+      </div>
+    }
+  </aside>
+
+  <section class="mapa" [style.background-image]="'url(' + fondo() + ')'">
+    <span class="ruta">TIERRA</span>
+
+    <svg class="caminos" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      @for (a of aristas(); track $index) {
+        @if (a.disponible) {
+          <g class="camino-activo">
+            @for (capa of ['halo', 'borde', 'nucleo']; track capa) {
+              <line [class]="capa" [attr.x1]="a.x1" [attr.y1]="a.y1" [attr.x2]="a.x2" [attr.y2]="a.y2" vector-effect="non-scaling-stroke" />
+            }
+          </g>
+        } @else {
+          <line class="camino" [attr.x1]="a.x1" [attr.y1]="a.y1" [attr.x2]="a.x2" [attr.y2]="a.y2" vector-effect="non-scaling-stroke" />
+        }
+      }
+    </svg>
+
+    @for (n of nodos(); track n.id) {
+      @let i = infoDe(n);
+      <button
+        type="button"
+        class="nodo"
+        [class]="'nodo tipo-' + n.tipo"
+        [class.disponible]="disponibles().has(n.id)"
+        [class.combate]="i.combate"
+        [style.left.%]="n.x"
+        [style.top.%]="n.y"
+        [attr.aria-label]="i.nombre"
+        (click)="visitar(n)"
+      >
+        @if (i.sprite) {
+          <app-sprite class="enemigo" [animacion]="i.sprite" [escala]="i.escala" />
+        } @else {
+          <img [src]="i.icono" [alt]="i.nombre" [style.width.px]="i.tamano" [style.height.px]="i.tamano" />
+        }
+        <span class="tooltip">
+          <b>{{ i.nombre }}</b>
+          <span>{{ i.descripcion }}</span>
+        </span>
+      </button>
+    }
+
+    @if (personaje(); as p) {
+      <div class="jugador" [style.left.%]="mapa().filas[0][0].x" [style.top.%]="mapa().filas[0][0].y">
+        <app-sprite [animacion]="p.animaciones['idle']" [escala]="1" />
+      </div>
+    }
+  </section>
+
+  <aside class="panel objetos">
+    <h2>OBJETOS</h2>
+    <p>Bolsa vacía</p>
+    <h2>BOLAS DE DRAGÓN</h2>
+    <ul class="bolas">
+      @for (b of bolas; track b) {
+        <li></li>
+      }
+    </ul>
+  </aside>
+</main>

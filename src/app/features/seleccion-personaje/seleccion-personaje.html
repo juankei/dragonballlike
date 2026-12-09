@@ -75,4 +75,10 @@
       </article>
     }
   </section>
+
+  <div class="acciones">
+    <button class="btn-empezar" [disabled]="!seleccionado()" (click)="empezar()">
+      {{ seleccionado() ? '¡A LA AVENTURA!' : 'ELIGE UN GUERRERO' }}
+    </button>
+  </div>
 </main>

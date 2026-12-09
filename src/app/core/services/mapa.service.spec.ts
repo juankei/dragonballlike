@@ -1,15 +1,65 @@
 import { TestBed } from '@angular/core/testing';
+import { MapaGenerado, TipoNodo } from '../models/mapa.model';
 import { MapaService } from './mapa.service';
+
+/** Aleatorio con semilla para que los tests sean reproducibles. */
+function semilla(s: number) {
+  return () => {
+    s = (s * 1664525 + 1013904223) % 4294967296;
+    return s / 4294967296;
+  };
+}
+
+const contar = (m: MapaGenerado, t: TipoNodo) => Object.values(m.nodos).filter((n) => n.tipo === t).length;
 
 describe('MapaService', () => {
   let service: MapaService;
+  const mapas: MapaGenerado[] = [];
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
     service = TestBed.inject(MapaService);
+    if (!mapas.length) for (let i = 1; i <= 300; i++) mapas.push(service.generar('tierra', semilla(i)));
   });
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+  it('tiene un inicio abajo y a Vegeta arriba', () => {
+    for (const m of mapas) {
+      expect(m.filas[0].map((n) => n.tipo)).toEqual(['inicio']);
+      expect(m.filas.at(-1)!.map((n) => n.tipo)).toEqual(['jefe']);
+    }
+  });
+
+  it('pone la cápsula de recuperación y a Nappa a los lados del jefe', () => {
+    for (const m of mapas) {
+      const previa = m.filas.at(-2)!;
+      expect(previa.map((n) => n.tipo).sort()).toEqual(['minijefe', 'recuperacion']);
+      expect(contar(m, 'recuperacion')).toBe(1);
+    }
+  });
+
+  it('tiene exactamente un Nappa, una tienda y unas Bolas de Dragón', () => {
+    for (const m of mapas) {
+      expect(contar(m, 'minijefe')).toBe(1);
+      expect(contar(m, 'tienda')).toBe(1);
+      expect(contar(m, 'bolasDragon')).toBe(1);
+    }
+  });
+
+  it('las Bolas de Dragón tienen un único camino de entrada, custodiado', () => {
+    for (const m of mapas) {
+      const dragon = Object.values(m.nodos).find((n) => n.tipo === 'bolasDragon')!;
+      const padres = Object.values(m.nodos).filter((n) => n.hijos.includes(dragon.id));
+      expect(padres.length).toBe(1);
+      expect(padres[0].tipo).toBe('saibaman');
+    }
+  });
+
+  it('todos los nodos tienen entrada y salida', () => {
+    for (const m of mapas) {
+      const conPadre = new Set(Object.values(m.nodos).flatMap((n) => n.hijos));
+      for (const n of Object.values(m.nodos)) {
+        if (n.tipo !== 'jefe') expect(n.hijos.length).toBeGreaterThan(0);
+        if (n.tipo !== 'inicio') expect(conPadre.has(n.id)).toBe(true);
+      }
+    }
   });
 });

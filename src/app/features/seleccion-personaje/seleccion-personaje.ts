@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Animacion, Personaje, Stats } from '../../core/models/personaje.model';
 import { DatosService } from '../../core/services/datos.service';
+import { PartidaService } from '../../core/services/partida.service';
 import { SpriteComponent } from '../../shared/components/sprite/sprite.component';
 
 const STAT_MAX = 20;
@@ -16,11 +17,12 @@ const STAT_MAX = 20;
 export class SeleccionPersonaje {
   private router = inject(Router);
   private datos = inject(DatosService);
+  private partida = inject(PartidaService);
 
   readonly personajes = toSignal(this.datos.getPersonajes(), { initialValue: [] });
 
-  /** Personaje elegido (de momento solo visual). */
-  readonly seleccionado = signal<string | null>(null);
+  /** Personaje elegido. */
+  readonly seleccionado = signal<string | null>(this.partida.personajeId());
   /** Personajes que están ejecutando su movimiento ahora mismo. */
   readonly enAccion = signal<ReadonlySet<string>>(new Set());
   readonly reproduccion = signal(0);
@@ -64,8 +66,12 @@ export class SeleccionPersonaje {
 
   elegir(p: Personaje): void {
     this.seleccionado.set(p.id);
+    this.partida.personajeId.set(p.id);
     this.lanzarMovimiento(p);
-    // TODO: guardar el personaje inicial en PartidaService y continuar la partida.
+  }
+
+  empezar(): void {
+    if (this.seleccionado()) this.router.navigate(['/mapa']);
   }
 
   atras(): void {
