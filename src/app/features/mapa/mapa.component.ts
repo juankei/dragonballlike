@@ -41,7 +41,7 @@ const FONDOS: Record<string, string> = {
 };
 
 /** Vídeo que se reproduce al entrar en la cápsula de recuperación (dura 1 minuto). */
-const VIDEO_RECUPERACION = 'video/video.mp4';
+const VIDEO_RECUPERACION = 'video/heal.mp4';
 
 @Component({
   imports: [SpriteComponent, PanelObjetosComponent, AvisoComponent, VideoOverlayComponent],
@@ -76,6 +76,8 @@ export class MapaComponent {
   readonly disponibles = computed(() => this.calcularDisponibles());
   /** Nodo donde está el jugador. */
   readonly nodoActual = computed(() => this.calcularNodoActual());
+  /** Niveles que ha ganado el personaje en esta partida (se suman a su nivel inicial). */
+  readonly nivelesGanados = this.partida.nivelesGanados;
   /** Nodo de inicio (el único de la primera fila). */
   readonly inicio = computed(() => this.mapa().filas[0][0]);
 
@@ -126,6 +128,10 @@ export class MapaComponent {
     switch (n.tipo) {
       case 'objeto':
         this.router.navigate(['/objeto']);
+        break;
+      case 'bolasDragon':
+        // La pantalla del deseo reproduce primero el vídeo de Shenron.
+        this.router.navigate(['/deseo']);
         break;
       case 'recuperacion':
         this.video.set(VIDEO_RECUPERACION);

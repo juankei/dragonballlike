@@ -9,6 +9,9 @@ import { Service, computed, inject, signal } from '@angular/core';
 import { MapaGenerado } from '../models/mapa.model';
 import { MapaService } from './mapa.service';
 
+/** Zenis con los que empieza cada partida. */
+export const ZENIS_INICIALES = 100;
+
 /** Estado de la partida en curso. */
 @Service()
 export class PartidaService {
@@ -46,11 +49,19 @@ export class PartidaService {
   /** Bolas de Dragón conseguidas (1 a 7). */
   readonly bolasDragon = signal<number[]>([]);
 
+  /** Dinero de la partida (zenis). */
+  readonly zenis = signal(ZENIS_INICIALES);
+  /**
+   * Niveles que ha ganado el personaje en esta partida.
+   * El nivel que se muestra es el de personajes.json más estos niveles.
+   */
+  readonly nivelesGanados = signal(0);
+
   // ---------------------------------------------------------------
   // MÉTODOS
   // ---------------------------------------------------------------
 
-  /** Empieza una partida nueva: mapa recién generado, bolsa vacía. */
+  /** Empieza una partida nueva: mapa recién generado, bolsa vacía y 100 zenis. */
   nuevaPartida(): void {
     const mapa = this.generador.generar(this.mundoId());
     this.mapa.set(mapa);
@@ -59,6 +70,8 @@ export class PartidaService {
     this.nodoPendiente.set(null);
     this.inventario.set([]);
     this.bolasDragon.set([]);
+    this.zenis.set(ZENIS_INICIALES);
+    this.nivelesGanados.set(0);
   }
 
   /** Si no hay partida en curso (o es de otro mundo), crea una. */
@@ -106,6 +119,18 @@ export class PartidaService {
     const nuevoInventario = this.inventario().slice();
     nuevoInventario.push(id);
     this.inventario.set(nuevoInventario);
+  }
+
+  /** Suma zenis al dinero de la partida (con un número negativo, los resta). */
+  anadirZenis(cantidad: number): void {
+    // update() cambia el valor a partir del anterior: recibe el valor actual
+    // y guarda lo que devuelva la función.
+    this.zenis.update((actuales) => actuales + cantidad);
+  }
+
+  /** Sube de nivel al personaje "cantidad" niveles. */
+  subirNiveles(cantidad: number): void {
+    this.nivelesGanados.update((actuales) => actuales + cantidad);
   }
 
   /** Devuelve el último nodo del recorrido, o null si el recorrido está vacío. */

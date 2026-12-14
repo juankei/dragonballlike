@@ -1,0 +1,26 @@
+[
+  {
+    "id": "millonario",
+    "nombre": "¡Deseo ser millonario!",
+    "descripcion": "Shenron llenará tus bolsillos con un montón de zenis.",
+    "icono": "images/deseos/millonario.png",
+    "efecto": "zenis",
+    "cantidad": 1000
+  },
+  {
+    "id": "fuerza",
+    "nombre": "¡Deseo ser más fuerte!",
+    "descripcion": "Shenron despertará tu poder oculto: ganas 10 niveles.",
+    "icono": "images/deseos/fuerza.png",
+    "efecto": "niveles",
+    "cantidad": 10
+  },
+  {
+    "id": "util",
+    "nombre": "¡Quiero algo que me sea útil!",
+    "descripcion": "Shenron te entregará un objeto misterioso para tu aventura.",
+    "icono": "images/deseos/util.png",
+    "efecto": "objeto",
+    "cantidad": 1
+  }
+]

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { PartidaService } from './partida.service';
+import { PartidaService, ZENIS_INICIALES } from './partida.service';
 
 describe('PartidaService', () => {
   let partida: PartidaService;
@@ -35,5 +35,21 @@ describe('PartidaService', () => {
     partida.anadirObjeto('manzana');
     partida.anadirObjeto('manzana');
     expect(partida.inventario()).toEqual(['manzana', 'manzana']);
+  });
+
+  it('empieza con 100 zenis y sin niveles ganados', () => {
+    expect(partida.zenis()).toBe(ZENIS_INICIALES);
+    expect(partida.zenis()).toBe(100);
+    expect(partida.nivelesGanados()).toBe(0);
+  });
+
+  it('suma zenis y niveles, y los reinicia en cada partida nueva', () => {
+    partida.anadirZenis(1000);
+    partida.subirNiveles(10);
+    expect(partida.zenis()).toBe(1100);
+    expect(partida.nivelesGanados()).toBe(10);
+    partida.nuevaPartida();
+    expect(partida.zenis()).toBe(100);
+    expect(partida.nivelesGanados()).toBe(0);
   });
 });
