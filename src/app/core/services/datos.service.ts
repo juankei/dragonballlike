@@ -6,6 +6,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { Deseo } from '../models/deseo.model';
 import { Mundo } from '../models/mundo.model';
 import { Objeto } from '../models/objeto.model';
 import { Personaje } from '../models/personaje.model';
@@ -33,5 +34,10 @@ export class DatosService {
   /** Lista de objetos (public/data/objetos.json). */
   getObjetos(): Observable<Objeto[]> {
     return this.http.get<Objeto[]>('data/objetos.json');
+  }
+
+  /** Deseos que concede Shenron (public/data/deseos.json). */
+  getDeseos(): Observable<Deseo[]> {
+    return this.http.get<Deseo[]>('data/deseos.json');
   }
 }
