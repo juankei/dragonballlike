@@ -1,6 +1,17 @@
+// =====================================================================
+// INFORMACIÓN DE LOS NODOS DEL MAPA
+// Para cada tipo de nodo: su nombre, su descripción y qué dibujo se usa.
+// Lo usa la pantalla del mapa (features/mapa).
+// =====================================================================
+
 import { Animacion } from '../models/personaje.model';
 import { TipoNodo } from '../models/mapa.model';
 
+/**
+ * Datos de un tipo de nodo.
+ * Las propiedades con "?" (por ejemplo "icono?") son opcionales:
+ * un nodo puede tenerlas o no.
+ */
 export interface InfoNodo {
   nombre: string;
   descripcion: string;
@@ -16,7 +27,12 @@ export interface InfoNodo {
   combate?: boolean;
 }
 
-/** Qué se dibuja y qué se cuenta de cada tipo de nodo del mapa. */
+/**
+ * Qué se dibuja y qué se cuenta de cada tipo de nodo del mapa.
+ * Record<TipoNodo, InfoNodo> = objeto que tiene una clave por cada TipoNodo
+ * (inicio, entrenamiento, saibaman...) y cuyo valor es un InfoNodo.
+ * Si falta algún tipo, TypeScript da error.
+ */
 export const INFO_NODOS: Record<TipoNodo, InfoNodo> = {
   inicio: { nombre: 'Inicio', descripcion: 'Aquí empieza tu aventura.', escala: 1 },
   entrenamiento: {
