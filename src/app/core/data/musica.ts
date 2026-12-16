@@ -20,6 +20,8 @@ export const ZONA_POR_RUTA: Record<string, ZonaMusica> = {
   mundos: 'lobby',
   'seleccion-personaje': 'lobby',
   mapa: 'mapa',
+  objeto: 'mapa',
+  deseo: 'mapa',
 };
 
 /** Volumen de la música (0 a 1). */

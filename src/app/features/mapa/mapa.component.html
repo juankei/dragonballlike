@@ -9,7 +9,7 @@
           <app-sprite [animacion]="p.animaciones['idle']" [escala]="1" />
         </div>
         <strong>{{ p.nombre }}</strong>
-        <small>Nv. {{ p.nivel }}</small>
+        <small>Nv. {{ p.nivel + nivelesGanados() }}</small>
         <span class="ps"><i></i></span>
       </div>
     }

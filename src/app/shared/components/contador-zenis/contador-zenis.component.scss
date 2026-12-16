@@ -1,0 +1,28 @@
+$borde: #1f1f1f;
+
+// Fijo en la esquina superior derecha, por encima de las pantallas
+// pero por debajo de los vídeos a pantalla completa (z-index 1000).
+:host {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 50;
+}
+
+.contador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  font: 12px/1 'Press Start 2P', monospace;
+  color: $borde;
+  background: #e8e4d4;
+  border: 3px solid $borde;
+  box-shadow: 4px 4px 0 $borde;
+
+  img {
+    width: 27px;
+    height: 27px;
+    image-rendering: pixelated;
+  }
+}

@@ -38,11 +38,18 @@ const Y_INICIO = 92;
 const Y_JEFE = 17;
 
 /**
+ * Probabilidad de que el mapa tenga Bolas de Dragón (0.3 = 30 % de los mapas).
+ * Son raras: en la mayoría de partidas no aparecen.
+ */
+export const PROB_BOLAS_DRAGON = 0.3;
+
+/**
  * Genera el mapa de un mundo. La forma y las conexiones son siempre las mismas
  * (rombos entre filas); el contenido sigue estas pautas:
  * - Inicio abajo y jefe (Vegeta) arriba.
  * - La fila anterior al jefe: la cápsula de recuperación a un lado y Nappa al otro.
- * - Las Bolas de Dragón aparecen una vez, en un extremo de una fila de 4: a esos nodos
+ * - Las Bolas de Dragón son raras: solo aparecen en algunos mapas (PROB_BOLAS_DRAGON).
+ *   Cuando aparecen, es una vez, en un extremo de una fila de 4: a esos nodos
  *   solo llega un camino, y lo custodia un Saibaman.
  * - Capsule Corp. aparece una vez, hacia la mitad.
  * - 2 evoluciones de habilidad (una temprana y otra tardía) y 2-3 cápsulas misteriosas.
@@ -169,31 +176,11 @@ export class MapaService {
     this.ponerTipo(previa[lado], 'recuperacion', asignados);
     this.ponerTipo(previa[1 - lado], 'minijefe', asignados);
 
-    // --- Bolas de Dragón: extremo de una fila de 4 (un único camino de entrada) ---
-    // Buscar las filas que tienen 4 nodos (sin contar inicio ni la fila previa al jefe).
-    const filasDe4: number[] = [];
-    for (let f = 0; f < filas.length; f++) {
-      if (f > 0 && f < ultima && filas[f].length === 4) {
-        filasDe4.push(f);
-      }
+    // --- Bolas de Dragón (raras): extremo de una fila de 4 (un único camino de entrada) ---
+    // Primero se decide si este mapa las tiene; si no, ese hueco queda para el resto.
+    if (rnd() < PROB_BOLAS_DRAGON) {
+      this.ponerBolasDragon(filas, asignados, rnd);
     }
-    const fDragon = filasDe4[numeroAleatorio(filasDe4.length, rnd)];
-
-    // Elegir el nodo de la izquierda o el de la derecha de esa fila.
-    const filaDragon = filas[fDragon];
-    const extremos = [filaDragon[0], filaDragon[filaDragon.length - 1]];
-    const dragon = extremos[numeroAleatorio(extremos.length, rnd)];
-    this.ponerTipo(dragon, 'bolasDragon', asignados);
-
-    // El nodo de la fila anterior que lleva a las Bolas de Dragón es un Saibaman.
-    let guardian: NodoMapa | undefined = undefined;
-    for (const posible of filas[fDragon - 1]) {
-      if (posible.hijos.includes(dragon.id)) {
-        guardian = posible;
-        break; // nos quedamos con el primero que encontremos
-      }
-    }
-    this.ponerTipo(guardian, 'saibaman', asignados);
 
     // --- Capsule Corp.: hacia la mitad (filas 2 a 4) ---
     const libresTienda = this.nodosLibres(filas, asignados, 2, 4);
@@ -230,6 +217,39 @@ export class MapaService {
         this.ponerTipo(nodo, 'entrenamiento', asignados);
       }
     }
+  }
+
+  /**
+   * Pone las Bolas de Dragón en un extremo de una fila de 4 nodos
+   * y un Saibaman en el único nodo que lleva hasta ellas.
+   */
+  private ponerBolasDragon(filas: NodoMapa[][], asignados: string[], rnd: Aleatorio): void {
+    const ultima = filas.length - 2; // fila justo antes del jefe
+
+    // Buscar las filas que tienen 4 nodos (sin contar inicio ni la fila previa al jefe).
+    const filasDe4: number[] = [];
+    for (let f = 0; f < filas.length; f++) {
+      if (f > 0 && f < ultima && filas[f].length === 4) {
+        filasDe4.push(f);
+      }
+    }
+    const fDragon = filasDe4[numeroAleatorio(filasDe4.length, rnd)];
+
+    // Elegir el nodo de la izquierda o el de la derecha de esa fila.
+    const filaDragon = filas[fDragon];
+    const extremos = [filaDragon[0], filaDragon[filaDragon.length - 1]];
+    const dragon = extremos[numeroAleatorio(extremos.length, rnd)];
+    this.ponerTipo(dragon, 'bolasDragon', asignados);
+
+    // El nodo de la fila anterior que lleva a las Bolas de Dragón es un Saibaman.
+    let guardian: NodoMapa | undefined = undefined;
+    for (const posible of filas[fDragon - 1]) {
+      if (posible.hijos.includes(dragon.id)) {
+        guardian = posible;
+        break; // nos quedamos con el primero que encontremos
+      }
+    }
+    this.ponerTipo(guardian, 'saibaman', asignados);
   }
 
   /**

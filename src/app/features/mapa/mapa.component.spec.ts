@@ -34,7 +34,7 @@ describe('MapaComponent', () => {
     component.visitar(recuperacion);
     expect(partida.actual()).toBe(nodo.id);
     expect(partida.nodoPendiente()).toBe(nodo.id);
-    expect(component.video()).toBe('video/video.mp4');
+    expect(component.video()).toBe('video/heal.mp4');
     expect(component.enObras()).toBeNull();
 
     component.finVideo();

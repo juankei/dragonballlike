@@ -1,0 +1,25 @@
+@if (video(); as src) {
+  <app-video-overlay [src]="src" (terminado)="finVideo()" />
+} @else {
+  <main class="deseo">
+    <h1 class="titulo">¡Pide un deseo!</h1>
+    <p class="subtitulo">Shenron te concederá uno de estos deseos</p>
+
+    <section class="opciones">
+      @for (d of deseos(); track d.id) {
+        <button type="button" class="tarjeta" (click)="elegir(d)">
+          <img [src]="d.icono" [alt]="" />
+          <strong>{{ d.nombre }}</strong>
+          <span class="descripcion">{{ d.descripcion }}</span>
+          <span class="efecto">{{ etiqueta(d) }}</span>
+        </button>
+      }
+    </section>
+
+    @if (premio(); as p) {
+      <app-aviso titulo="¡DESEO CONCEDIDO!" boton="CONTINUAR" (cerrar)="volver()">
+        Shenron te concede: <b>{{ p }}</b>
+      </app-aviso>
+    }
+  </main>
+}

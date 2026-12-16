@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { MapaGenerado, TipoNodo } from '../models/mapa.model';
-import { ESTRUCTURA, MapaService } from './mapa.service';
+import { ESTRUCTURA, MapaService, PROB_BOLAS_DRAGON } from './mapa.service';
 
 /** Aleatorio con semilla para que los tests sean reproducibles. */
 function semilla(s: number) {
@@ -45,17 +45,25 @@ describe('MapaService', () => {
     }
   });
 
-  it('tiene exactamente un Nappa, una tienda y unas Bolas de Dragón', () => {
+  it('tiene exactamente un Nappa, una tienda y como mucho unas Bolas de Dragón', () => {
     for (const m of mapas) {
       expect(contar(m, 'minijefe')).toBe(1);
       expect(contar(m, 'tienda')).toBe(1);
-      expect(contar(m, 'bolasDragon')).toBe(1);
+      expect(contar(m, 'bolasDragon')).toBeLessThanOrEqual(1);
     }
+  });
+
+  it('las Bolas de Dragón son raras: solo salen en algunos mapas', () => {
+    const conBolas = mapas.filter((m) => contar(m, 'bolasDragon') === 1).length;
+    const proporcion = conBolas / mapas.length;
+    expect(proporcion).toBeGreaterThan(PROB_BOLAS_DRAGON - 0.1);
+    expect(proporcion).toBeLessThan(PROB_BOLAS_DRAGON + 0.1);
   });
 
   it('las Bolas de Dragón tienen un único camino de entrada, custodiado', () => {
     for (const m of mapas) {
-      const dragon = Object.values(m.nodos).find((n) => n.tipo === 'bolasDragon')!;
+      const dragon = Object.values(m.nodos).find((n) => n.tipo === 'bolasDragon');
+      if (!dragon) continue; // este mapa no tiene Bolas de Dragón
       const padres = Object.values(m.nodos).filter((n) => n.hijos.includes(dragon.id));
       expect(padres.length).toBe(1);
       expect(padres[0].tipo).toBe('saibaman');
