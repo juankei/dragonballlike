@@ -6,7 +6,7 @@ import { MusicaService } from './core/services/musica.service';
 import { ContadorZenisComponent } from './shared/components/contador-zenis/contador-zenis.component';
 
 /** Pantallas que forman parte de una partida: en ellas se ven los zenis. */
-const PANTALLAS_DE_PARTIDA = ['/mapa', '/objeto', '/deseo', '/batalla'];
+const PANTALLAS_DE_PARTIDA = ['/mapa', '/objeto', '/deseo', '/batalla', '/entrenamiento'];
 
 @Component({
   imports: [RouterOutlet, ContadorZenisComponent],

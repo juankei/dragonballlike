@@ -1,0 +1,62 @@
+[
+  {
+    "id": "saibaman",
+    "nombre": "Saibaman",
+    "nodo": "saibaman",
+    "escala": 2.6,
+    "stats": { "ps": 13, "ataque": 7, "velocidad": 10 },
+    "habilidad": {
+      "id": "garra-saibaman",
+      "nombre": "Garra Saibaman",
+      "categoria": "FISICO",
+      "potencia": 40,
+      "precision": 95,
+      "animacion": "idle",
+      "descripcion": "Se lanza contra su rival con las garras por delante."
+    },
+    "animaciones": {
+      "idle": { "src": "sprites/mapa/saibaman.png", "frames": 2, "ancho": 35, "alto": 31, "anclaX": 17, "anclaY": 30, "fps": 3, "loop": true }
+    }
+  },
+  {
+    "id": "nappa",
+    "nombre": "Nappa",
+    "nodo": "minijefe",
+    "nivel": 8,
+    "escala": 2.6,
+    "stats": { "ps": 36, "ataque": 9, "velocidad": 7 },
+    "habilidad": {
+      "id": "bomba-nappa",
+      "nombre": "Bomba de Nappa",
+      "categoria": "KI",
+      "potencia": 55,
+      "precision": 90,
+      "animacion": "idle",
+      "proyectil": "proyectil",
+      "descripcion": "Una ráfaga de ki brutal, sin ninguna técnica."
+    },
+    "animaciones": {
+      "idle": { "src": "sprites/mapa/nappa.png", "frames": 2, "ancho": 38, "alto": 45, "anclaX": 19, "anclaY": 44, "fps": 3, "loop": true },
+      "proyectil": { "src": "sprites/vegeta/proyectil.png", "frames": 5, "ancho": 42, "alto": 53, "anclaX": 1, "anclaY": 52, "fps": 12, "loop": true }
+    }
+  },
+  {
+    "id": "vegeta",
+    "nombre": "Vegeta",
+    "nodo": "jefe",
+    "nivel": 10,
+    "escala": 2,
+    "personaje": "vegeta",
+    "espejo": true,
+    "stats": { "ps": 30, "ataque": 11, "velocidad": 14 },
+    "habilidad": {
+      "id": "galick-gun",
+      "nombre": "Galick Gun",
+      "categoria": "KI",
+      "potencia": 70,
+      "precision": 90,
+      "animacion": "galickGun",
+      "descripcion": "La técnica definitiva del príncipe de los Saiyans."
+    }
+  }
+]

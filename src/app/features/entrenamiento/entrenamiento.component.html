@@ -1,0 +1,51 @@
+<main class="entrenamiento">
+  <h1 class="titulo">Entrenamiento</h1>
+
+  @if (personaje(); as p) {
+    @switch (fase()) {
+      @case ('intro') {
+        <section class="tarjeta">
+          <img src="images/pesas.png" alt="" />
+          <strong>{{ info().nombre }}</strong>
+          <p>{{ info().instrucciones }}</p>
+          <ul class="reglas">
+            @for (regla of info().reglas; track $index) {
+              <li>{{ regla }}</li>
+            }
+          </ul>
+          <button type="button" class="btn" (click)="empezar()">¡EMPEZAR!</button>
+        </section>
+      }
+      @default {
+        <p class="subtitulo">{{ info().nombre }}</p>
+        @switch (tipo()) {
+          @case ('combo') {
+            <app-minijuego-combo [personaje]="p" (terminado)="fin($event)" />
+          }
+          @case ('golpe') {
+            <app-minijuego-golpe-perfecto [personaje]="p" (terminado)="fin($event)" />
+          }
+          @case ('ki') {
+            <app-minijuego-cargar-ki [personaje]="p" (terminado)="fin($event)" />
+          }
+          @case ('esquivar') {
+            <app-minijuego-esquivar [personaje]="p" (terminado)="fin($event)" />
+          }
+        }
+      }
+    }
+  }
+
+  @if (resultado(); as r) {
+    <app-aviso [titulo]="tituloResultado(r.niveles)" boton="CONTINUAR" (cerrar)="volver()">
+      <span class="linea">Resultado: <b>{{ marcador(r.nota) }}</b></span>
+      @if (r.niveles === 0) {
+        <span class="linea">Esta vez no has mejorado. ¡La próxima vez será!</span>
+      } @else if (r.subidos > 0) {
+        <span class="linea">Subes {{ r.subidos }} {{ r.subidos === 1 ? 'nivel' : 'niveles' }}: <b>Nv. {{ nivel() }}</b></span>
+      } @else {
+        <span class="linea">Ya estás en el nivel máximo.</span>
+      }
+    </app-aviso>
+  }
+</main>

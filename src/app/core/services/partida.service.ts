@@ -6,7 +6,7 @@
 // =====================================================================
 
 import { Service, computed, inject, signal } from '@angular/core';
-import { NIVEL_INICIAL, NIVEL_MAXIMO, RECOMPENSAS_COMBATE } from '../data/progreso';
+import { NIVEL_HABILIDAD_MAXIMO, NIVEL_INICIAL, NIVEL_MAXIMO, RECOMPENSAS_COMBATE } from '../data/progreso';
 import { MapaGenerado, TipoNodo } from '../models/mapa.model';
 import { Aleatorio, MapaService } from './mapa.service';
 
@@ -67,6 +67,14 @@ export class PartidaService {
   readonly zenis = signal(ZENIS_INICIALES);
   /** Nivel del personaje en esta partida (de NIVEL_INICIAL a NIVEL_MAXIMO). */
   readonly nivel = signal(NIVEL_INICIAL);
+  /** Nivel de la técnica del personaje (1, 2 o 3): habilidades[nivelHabilidad - 1]. */
+  readonly nivelHabilidad = signal(1);
+  /**
+   * Daño que ha recibido el personaje y todavía no ha recuperado.
+   * Sus PS actuales son sus PS máximos (que crecen con el nivel) menos este daño:
+   * así, al subir de nivel también gana los PS que le sube el nivel.
+   */
+  readonly danoRecibido = signal(0);
 
   // ---------------------------------------------------------------
   // MÉTODOS
@@ -83,6 +91,15 @@ export class PartidaService {
     this.bolasDragon.set([]);
     this.zenis.set(ZENIS_INICIALES);
     this.nivel.set(NIVEL_INICIAL);
+    this.nivelHabilidad.set(1);
+    this.danoRecibido.set(0);
+  }
+
+  /** Termina la partida en curso (por ejemplo, al perder un combate). */
+  terminarPartida(): void {
+    this.mapa.set(null);
+    this.recorrido.set([]);
+    this.nodoPendiente.set(null);
   }
 
   /** Si no hay partida en curso (o es de otro mundo), crea una. */
@@ -193,6 +210,28 @@ export class PartidaService {
     nuevasBolas.push(bola);
     this.bolasDragon.set(nuevasBolas);
     return bola;
+  }
+
+  /**
+   * Sube la técnica al siguiente nivel (1 → 2 → 3).
+   * Devuelve false si ya estaba en el nivel máximo.
+   */
+  evolucionarHabilidad(): boolean {
+    if (this.nivelHabilidad() >= NIVEL_HABILIDAD_MAXIMO) {
+      return false;
+    }
+    this.nivelHabilidad.update((actual) => actual + 1);
+    return true;
+  }
+
+  /** Guarda los PS con los que ha acabado un combate (de un máximo de "psMaximos"). */
+  guardarPs(psFinales: number, psMaximos: number): void {
+    this.danoRecibido.set(Math.max(0, psMaximos - psFinales));
+  }
+
+  /** La cápsula de recuperación cura todo el daño. */
+  curar(): void {
+    this.danoRecibido.set(0);
   }
 
   /** Tras pedir el deseo con las 7 bolas, se dispersan: el jugador se queda sin ninguna. */

@@ -70,7 +70,7 @@ export class SeleccionPersonaje {
   /** Animación que se dibuja: la del ataque si está en acción, si no la de reposo ("idle"). */
   animacionDe(p: Personaje): Animacion {
     if (this.enAccion().has(p.id)) {
-      return p.animaciones[p.movimientoInicial.animacion];
+      return p.animaciones[p.habilidades[0].animacion];
     }
     return p.animaciones['idle'];
   }

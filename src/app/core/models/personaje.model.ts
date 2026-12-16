@@ -40,6 +40,11 @@ export interface Movimiento {
   precision: number;
   /** Clave dentro de Personaje.animaciones que se reproduce al usarlo. */
   animacion: string;
+  /**
+   * Clave de la animación del proyectil que sale volando hacia el rival.
+   * Es opcional ("?"): las técnicas de rayo o de cuerpo a cuerpo no tienen.
+   */
+  proyectil?: string;
   descripcion: string;
 }
 
@@ -63,8 +68,12 @@ export interface Personaje {
   /** Color principal del personaje (para la tarjeta). */
   color: string;
   stats: Stats;
-  /** El ataque con el que empieza el personaje. */
-  movimientoInicial: Movimiento;
+  /**
+   * Las 3 versiones de su técnica: habilidades[0] es la de nivel 1 (con la que empieza),
+   * habilidades[1] la de nivel 2 y habilidades[2] la de nivel 3 (la más fuerte).
+   * Se sube de nivel en los nodos de "Evolución de habilidad".
+   */
+  habilidades: Movimiento[];
   /**
    * Todas las animaciones del personaje, guardadas por nombre:
    * animaciones['idle'], animaciones['correr'], animaciones['golpe']...

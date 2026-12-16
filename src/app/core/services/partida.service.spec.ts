@@ -80,6 +80,30 @@ describe('PartidaService', () => {
     expect(partida.bolasDragon().length).toBe(3);
   });
 
+  it('la técnica evoluciona de nivel 1 a 3 y no pasa de ahí', () => {
+    expect(partida.nivelHabilidad()).toBe(1);
+    expect(partida.evolucionarHabilidad()).toBe(true);
+    expect(partida.evolucionarHabilidad()).toBe(true);
+    expect(partida.nivelHabilidad()).toBe(3);
+    expect(partida.evolucionarHabilidad()).toBe(false);
+    expect(partida.nivelHabilidad()).toBe(3);
+    partida.nuevaPartida();
+    expect(partida.nivelHabilidad()).toBe(1);
+  });
+
+  it('guarda el daño de un combate y la cápsula de recuperación lo cura', () => {
+    partida.guardarPs(15, 24);
+    expect(partida.danoRecibido()).toBe(9);
+    partida.curar();
+    expect(partida.danoRecibido()).toBe(0);
+  });
+
+  it('terminar la partida borra el mapa', () => {
+    partida.terminarPartida();
+    expect(partida.mapa()).toBeNull();
+    expect(partida.actual()).toBeNull();
+  });
+
   it('no repite bolas y avisa al reunir las 7', () => {
     for (let i = 0; i < TOTAL_BOLAS; i++) {
       expect(partida.bolasCompletas()).toBe(false);

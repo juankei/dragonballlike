@@ -11,15 +11,37 @@
       "ataque": 12,
       "velocidad": 12
     },
-    "movimientoInicial": {
-      "id": "kamehameha",
-      "nombre": "Kamehameha",
-      "categoria": "KI",
-      "potencia": 50,
-      "precision": 100,
-      "animacion": "ataque",
-      "descripcion": "La onda de energía de la Escuela Tortuga."
-    },
+    "habilidades": [
+      {
+        "id": "onda-ki",
+        "nombre": "Onda de Ki",
+        "categoria": "KI",
+        "potencia": 45,
+        "precision": 100,
+        "animacion": "ataque",
+        "proyectil": "proyectil",
+        "descripcion": "Una bola de ki lanzada con una sola mano."
+      },
+      {
+        "id": "rafaga-ki",
+        "nombre": "Ráfaga de Ki",
+        "categoria": "KI",
+        "potencia": 70,
+        "precision": 95,
+        "animacion": "rafaga",
+        "proyectil": "proyectilRafaga",
+        "descripcion": "Dos descargas de ki seguidas, sin dar respiro."
+      },
+      {
+        "id": "kamehameha",
+        "nombre": "Kamehameha",
+        "categoria": "KI",
+        "potencia": 100,
+        "precision": 95,
+        "animacion": "kamehameha",
+        "descripcion": "La onda de energía de la Escuela Tortuga."
+      }
+    ],
     "animaciones": {
       "idle": {
         "src": "sprites/goku/idle.png",
@@ -160,6 +182,36 @@
         "anclaY": 52,
         "fps": 6,
         "loop": false
+      },
+      "rafaga": {
+        "src": "sprites/goku/rafaga.png",
+        "frames": 17,
+        "ancho": 108,
+        "alto": 61,
+        "anclaX": 22,
+        "anclaY": 60,
+        "fps": 14,
+        "loop": false
+      },
+      "proyectilRafaga": {
+        "src": "sprites/goku/proyectil-rafaga.png",
+        "frames": 2,
+        "ancho": 49,
+        "alto": 22,
+        "anclaX": 1,
+        "anclaY": 21,
+        "fps": 12,
+        "loop": true
+      },
+      "kamehameha": {
+        "src": "sprites/goku/kamehameha.png",
+        "frames": 18,
+        "ancho": 304,
+        "alto": 66,
+        "anclaX": 22,
+        "anclaY": 65,
+        "fps": 11,
+        "loop": false
       }
     }
   },
@@ -175,15 +227,37 @@
       "ataque": 16,
       "velocidad": 15
     },
-    "movimientoInicial": {
-      "id": "galick-ho",
-      "nombre": "Galick Ho",
-      "categoria": "KI",
-      "potencia": 55,
-      "precision": 95,
-      "animacion": "ataque",
-      "descripcion": "Una onda devastadora del príncipe de los Saiyans."
-    },
+    "habilidades": [
+      {
+        "id": "disparo-ki",
+        "nombre": "Disparo de Ki",
+        "categoria": "KI",
+        "potencia": 40,
+        "precision": 95,
+        "animacion": "rafaga",
+        "proyectil": "proyectil",
+        "descripcion": "Un disparo de ki rápido y certero."
+      },
+      {
+        "id": "canon-energia",
+        "nombre": "Cañón de Energía",
+        "categoria": "KI",
+        "potencia": 60,
+        "precision": 90,
+        "animacion": "ataque",
+        "proyectil": "onda",
+        "descripcion": "Una gran esfera de energía lanzada con las dos manos."
+      },
+      {
+        "id": "galick-gun",
+        "nombre": "Galick Gun",
+        "categoria": "KI",
+        "potencia": 90,
+        "precision": 85,
+        "animacion": "galickGun",
+        "descripcion": "La técnica definitiva del príncipe de los Saiyans."
+      }
+    ],
     "animaciones": {
       "idle": {
         "src": "sprites/vegeta/idle.png",
@@ -354,6 +428,16 @@
         "anclaY": 64,
         "fps": 12,
         "loop": true
+      },
+      "galickGun": {
+        "src": "sprites/vegeta/galick-gun.png",
+        "frames": 18,
+        "ancho": 298,
+        "alto": 80,
+        "anclaX": 28,
+        "anclaY": 79,
+        "fps": 11,
+        "loop": false
       }
     }
   },
@@ -369,15 +453,35 @@
       "ataque": 10,
       "velocidad": 8
     },
-    "movimientoInicial": {
-      "id": "onda-explosiva",
-      "nombre": "Onda Explosiva",
-      "categoria": "KI",
-      "potencia": 45,
-      "precision": 100,
-      "animacion": "ataque",
-      "descripcion": "Una ráfaga de energía demoníaca lanzada con la palma."
-    },
+    "habilidades": [
+      {
+        "id": "brazo-elastico",
+        "nombre": "Brazo Elástico",
+        "categoria": "FISICO",
+        "potencia": 40,
+        "precision": 100,
+        "animacion": "brazo",
+        "descripcion": "Estira el brazo para golpear desde lejos."
+      },
+      {
+        "id": "rayo-demoniaco",
+        "nombre": "Rayo Demoníaco",
+        "categoria": "KI",
+        "potencia": 60,
+        "precision": 100,
+        "animacion": "electrico",
+        "descripcion": "Una descarga de rayos amarillos que no falla."
+      },
+      {
+        "id": "makankosappo",
+        "nombre": "Makankosappo",
+        "categoria": "KI",
+        "potencia": 90,
+        "precision": 100,
+        "animacion": "makankosappo",
+        "descripcion": "Un rayo en espiral capaz de atravesarlo todo."
+      }
+    ],
     "animaciones": {
       "idle": {
         "src": "sprites/piccolo/idle.png",
@@ -547,6 +651,16 @@
         "anclaX": 26,
         "anclaY": 47,
         "fps": 6,
+        "loop": false
+      },
+      "makankosappo": {
+        "src": "sprites/piccolo/makankosappo.png",
+        "frames": 18,
+        "ancho": 306,
+        "alto": 73,
+        "anclaX": 25,
+        "anclaY": 72,
+        "fps": 11,
         "loop": false
       }
     }

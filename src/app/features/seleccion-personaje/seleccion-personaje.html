@@ -8,7 +8,7 @@
 
   <section class="tarjetas">
     @for (p of personajes(); track p.id) {
-      @let mov = p.movimientoInicial;
+      @let mov = p.habilidades[0];
       @let accion = enAccion().has(p.id);
       <article
         class="tarjeta"

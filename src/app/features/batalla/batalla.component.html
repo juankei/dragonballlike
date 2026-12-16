@@ -1,26 +1,58 @@
 <main class="batalla">
-  <header class="aviso">
-    <p class="mensaje">{{ mensaje }}</p>
-    <button class="btn-continuar">CONTINUAR</button>
-  </header>
+  @if (rival(); as r) {
+    <h1 class="titulo">¡Un duelo a muerte contra {{ r.nombre }}!</h1>
+  }
 
-  <section class="tablero">
-    <div class="panel panel-equipo">
-      <h2 class="panel-titulo">TU EQUIPO</h2>
-      <div class="tarjetas">
-        @for (h of huecosEquipo; track h) {
-          <article class="tarjeta"></article>
-        }
-      </div>
-    </div>
+  <section #arena class="arena" [style.background-image]="'url(' + fondo + ')'">
+    @if (jugador(); as j) {
+      @if (rival(); as r) {
+        <app-barra-vida class="vida-jugador" [nombre]="j.nombre" [nivel]="j.nivel" [ps]="psJugador()" [psMax]="j.psMax" />
+        <app-barra-vida class="vida-rival" [nombre]="r.nombre" [nivel]="r.nivel" [ps]="psRival()" [psMax]="r.psMax" />
 
-    <div class="panel panel-rival">
-      <h2 class="panel-titulo">RIVAL</h2>
-      <div class="tarjetas">
-        @for (h of huecosRival; track h) {
-          <article class="tarjeta"></article>
+        @if (estadoJugador(); as e) {
+          <div class="luchador entra-izq" [class.golpeado]="e.golpeado" [class.caido]="e.caido" [style.left.%]="e.x">
+            <app-sprite [animacion]="e.animacion" [escala]="j.escala" [reproduccion]="e.reproduccion" />
+          </div>
         }
+        @if (estadoRival(); as e) {
+          <div
+            class="luchador entra-der"
+            [class.espejo]="r.espejo"
+            [class.golpeado]="e.golpeado"
+            [class.caido]="e.caido"
+            [style.left.%]="e.x"
+          >
+            <app-sprite [animacion]="e.animacion" [escala]="r.escala" [reproduccion]="e.reproduccion" />
+          </div>
+        }
+      }
+    }
+
+    @if (proyectil(); as p) {
+      <div class="proyectil" [class.espejo]="p.espejo" [style.left.%]="p.x">
+        <app-sprite [animacion]="p.animacion" [escala]="2" />
       </div>
-    </div>
+    }
+
+    @for (g of golpes(); track g.id) {
+      <span class="golpe" [class.falla]="g.texto === 'FALLA'" [style.left.%]="xDe(g.lado)">{{ g.texto }}</span>
+    }
+
+    <p class="mensaje">{{ mensaje() }}</p>
+
+    @if (resultado(); as res) {
+      <app-aviso [titulo]="res.titulo" [boton]="res.boton" (cerrar)="cerrarResultado()">
+        @for (linea of res.lineas; track $index) {
+          <span class="linea">{{ linea }}</span>
+        }
+        @if (res.bola) {
+          <img class="bola" [src]="'images/bolas/' + res.bola + '.png'" alt="" />
+        }
+      </app-aviso>
+    }
   </section>
+
+  @if (enCurso()) {
+    <button type="button" class="btn-saltar" (click)="saltar()">SALTAR ▶▶</button>
+  }
 </main>
