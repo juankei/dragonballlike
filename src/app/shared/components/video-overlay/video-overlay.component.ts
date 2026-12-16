@@ -1,4 +1,5 @@
-import { Component, ElementRef, afterNextRender, input, output, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, inject, input, output, viewChild } from '@angular/core';
+import { MusicaService } from '../../../core/services/musica.service';
 
 /**
  * Reproduce un vídeo a pantalla completa por encima de todo, con un botón para saltarlo.
@@ -18,6 +19,11 @@ export class VideoOverlayComponent {
   private cerrado = false;
 
   constructor() {
+    // La música de fondo se calla mientras suena el vídeo y vuelve al cerrarlo.
+    const musica = inject(MusicaService);
+    musica.pausar();
+    inject(DestroyRef).onDestroy(() => musica.reanudar());
+
     afterNextRender(() => {
       const v = this.video().nativeElement;
       // Si el navegador bloquea el sonido, se reproduce en silencio antes que no reproducirse.

@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { MusicaService } from './core/services/musica.service';
 import { ContadorZenisComponent } from './shared/components/contador-zenis/contador-zenis.component';
 
 /** Pantallas que forman parte de una partida: en ellas se ven los zenis. */
@@ -17,6 +18,8 @@ export class App {
   protected readonly title = signal('dragonballlike');
 
   private router = inject(Router);
+  /** Se crea al arrancar para que la música siga las rutas desde la primera pantalla. */
+  private readonly musica = inject(MusicaService);
 
   /**
    * Ruta de la pantalla actual (por ejemplo "/mapa").
