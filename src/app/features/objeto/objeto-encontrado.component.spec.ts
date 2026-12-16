@@ -11,7 +11,7 @@ describe('ObjetoEncontradoComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ObjetoEncontradoComponent],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([{ path: '**', children: [] }])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ObjetoEncontradoComponent);

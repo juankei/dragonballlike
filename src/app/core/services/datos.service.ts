@@ -7,6 +7,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Deseo } from '../models/deseo.model';
+import { Enemigo } from '../models/enemigo.model';
 import { Mundo } from '../models/mundo.model';
 import { Objeto } from '../models/objeto.model';
 import { Personaje } from '../models/personaje.model';
@@ -34,6 +35,11 @@ export class DatosService {
   /** Lista de objetos (public/data/objetos.json). */
   getObjetos(): Observable<Objeto[]> {
     return this.http.get<Objeto[]>('data/objetos.json');
+  }
+
+  /** Enemigos de los nodos de combate (public/data/enemigos.json). */
+  getEnemigos(): Observable<Enemigo[]> {
+    return this.http.get<Enemigo[]>('data/enemigos.json');
   }
 
   /** Deseos que concede Shenron (public/data/deseos.json). */

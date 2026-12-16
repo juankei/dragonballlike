@@ -10,7 +10,11 @@
         </div>
         <strong>{{ p.nombre }}</strong>
         <small>Nv. {{ nivel() }}</small>
-        <span class="ps"><i></i></span>
+        <span class="ps"><i [style.width.%]="psMax() > 0 ? (ps() / psMax()) * 100 : 100"></i></span>
+        <small>PS {{ ps() }}/{{ psMax() }}</small>
+        @if (habilidad(); as h) {
+          <small>{{ h.nombre }}</small>
+        }
       </div>
     }
   </aside>
@@ -80,9 +84,6 @@
       <app-aviso [titulo]="a.titulo" boton="CONTINUAR" (cerrar)="cerrarAviso()">
         @for (linea of a.lineas; track $index) {
           <span class="linea">{{ linea }}</span>
-        }
-        @if (a.bola) {
-          <img class="bola" [src]="'images/bolas/' + a.bola + '.png'" alt="" />
         }
       </app-aviso>
     }

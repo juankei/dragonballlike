@@ -11,6 +11,15 @@ export const NIVEL_INICIAL = 1;
 /** Nivel máximo: por mucho que se gane, no se pasa de aquí. */
 export const NIVEL_MAXIMO = 100;
 
+/**
+ * Cuánto crecen las estadísticas por cada nivel (0.12 = un 12 % de las del nivel 1).
+ * Por ejemplo, ATQ 10 en el nivel 1 es ATQ 22 en el nivel 11.
+ */
+export const CRECIMIENTO_POR_NIVEL = 0.12;
+
+/** Nivel máximo de la técnica (1 = básica, 3 = definitiva). */
+export const NIVEL_HABILIDAD_MAXIMO = 3;
+
 /** Minijuegos del nodo de entrenamiento. */
 export type TipoMinijuego = 'golpe' | 'esquivar' | 'combo' | 'ki';
 

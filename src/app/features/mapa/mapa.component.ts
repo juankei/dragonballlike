@@ -12,6 +12,7 @@ import { INFO_NODOS, InfoNodo } from '../../core/data/nodos';
 import { MapaGenerado, NodoMapa } from '../../core/models/mapa.model';
 import { Personaje } from '../../core/models/personaje.model';
 import { DatosService } from '../../core/services/datos.service';
+import { CombateService } from '../../core/services/combate.service';
 import { PartidaService } from '../../core/services/partida.service';
 import { AvisoComponent } from '../../shared/components/aviso/aviso.component';
 import { PanelObjetosComponent } from '../../shared/components/panel-objetos/panel-objetos.component';
@@ -40,8 +41,6 @@ interface AvisoMapa {
   titulo: string;
   /** Cada texto va en su propia línea. */
   lineas: string[];
-  /** Bola de Dragón conseguida (sus estrellas), o null si no hay ninguna. */
-  bola: number | null;
 }
 
 /** Fondos del mapa por mundo (de momento solo existe la Tierra). */
@@ -62,6 +61,7 @@ export class MapaComponent {
   private router = inject(Router);
   private datos = inject(DatosService);
   private partida = inject(PartidaService);
+  private combate = inject(CombateService);
 
   // ---------------------------------------------------------------
   // VALORES CALCULADOS (computed)
@@ -87,6 +87,12 @@ export class MapaComponent {
   readonly nodoActual = computed(() => this.calcularNodoActual());
   /** Nivel del personaje en esta partida. */
   readonly nivel = this.partida.nivel;
+  /** PS máximos del personaje en su nivel. */
+  readonly psMax = computed(() => this.calcularPsMax());
+  /** PS que le quedan (los máximos menos el daño recibido). */
+  readonly ps = computed(() => Math.max(0, this.psMax() - this.partida.danoRecibido()));
+  /** Técnica que usa ahora el personaje. */
+  readonly habilidad = computed(() => this.personaje()?.habilidades[this.partida.nivelHabilidad() - 1]);
   /** Nodo de inicio (el único de la primera fila). */
   readonly inicio = computed(() => this.mapa().filas[0][0]);
 
@@ -152,14 +158,17 @@ export class MapaComponent {
       case 'saibaman':
       case 'minijefe':
       case 'jefe':
-        this.combatir(n);
+        // Combate automático contra el enemigo del nodo.
+        this.router.navigate(['/batalla']);
+        break;
+      case 'habilidad':
+        this.evolucionar();
         break;
       default:
         // El resto de eventos aún no existen: se muestra el aviso "en obras".
         this.aviso.set({
           titulo: 'WORK IN PROGRESS',
           lineas: [INFO_NODOS[n.tipo].nombre + ' todavía está en construcción.'],
-          bola: null,
         });
     }
   }
@@ -181,8 +190,8 @@ export class MapaComponent {
   /** Se ejecuta cuando termina el vídeo de la cápsula de recuperación. */
   finVideo(): void {
     this.video.set(null);
+    this.partida.curar();
     this.partida.resolverEvento();
-    // TODO: recuperar todos los PS del equipo cuando exista el sistema de PS.
   }
 
   /** Vuelve a la pantalla de mundos. */
@@ -194,28 +203,38 @@ export class MapaComponent {
   // EVENTOS DE LOS NODOS
   // ---------------------------------------------------------------
 
-  /**
-   * Nodo de combate (Saibaman, Nappa o Vegeta).
-   * TODO: cuando exista la pantalla de batalla, ir a /batalla y dar la
-   * recompensa solo si el jugador gana. De momento se gana siempre.
-   */
-  private combatir(n: NodoMapa): void {
-    const resultado = this.partida.ganarCombate(n.tipo);
-
-    const lineas: string[] = [];
-    lineas.push('Combate contra ' + INFO_NODOS[n.tipo].nombre + ' en construcción: de momento ganas siempre.');
-    if (resultado.niveles > 0) {
-      lineas.push('Subes ' + resultado.niveles + ' niveles: ahora eres Nv. ' + this.nivel() + '.');
+  /** Nodo de evolución de habilidad: la técnica sube al siguiente nivel (1 → 2 → 3). */
+  private evolucionar(): void {
+    const habilidades = this.personaje().habilidades;
+    const antes = habilidades[this.partida.nivelHabilidad() - 1];
+    if (!this.partida.evolucionarHabilidad()) {
+      this.aviso.set({
+        titulo: 'EVOLUCIÓN DE HABILIDAD',
+        lineas: [antes.nombre + ' ya está en su nivel máximo.'],
+      });
+      return;
     }
-    if (resultado.bola !== null) {
-      lineas.push('¡Ha soltado la Bola de Dragón de ' + resultado.bola + ' estrellas!');
-    }
-    this.aviso.set({ titulo: '¡VICTORIA!', lineas: lineas, bola: resultado.bola });
+    const despues = habilidades[this.partida.nivelHabilidad() - 1];
+    this.aviso.set({
+      titulo: 'EVOLUCIÓN DE HABILIDAD',
+      lineas: [
+        '¡' + antes.nombre + ' evoluciona a ' + despues.nombre + '!',
+        'Técnica de nivel ' + this.partida.nivelHabilidad() + ': potencia ' + despues.potencia + '.',
+      ],
+    });
   }
 
   // ---------------------------------------------------------------
   // CÁLCULOS (los usan los computed de arriba)
   // ---------------------------------------------------------------
+
+  private calcularPsMax(): number {
+    const p = this.personaje();
+    if (p === undefined) {
+      return 0; // los personajes todavía no han llegado
+    }
+    return this.combate.statsEnNivel(p.stats, this.nivel()).ps;
+  }
 
   private calcularMapa(): MapaGenerado {
     // El "!" del final le dice a TypeScript "confía en mí, no es null".

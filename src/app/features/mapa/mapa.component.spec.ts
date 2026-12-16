@@ -14,7 +14,7 @@ describe('MapaComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [MapaComponent],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([{ path: '**', children: [] }])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(MapaComponent);
@@ -89,12 +89,22 @@ describe('MapaComponent', () => {
     expect(partida.nivel()).toBe(1);
   });
 
-  it('ganar a un Saibaman sube dos niveles', () => {
+  it('los nodos de combate llevan a la pantalla de batalla', () => {
     const partida = TestBed.inject(PartidaService);
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate');
     partida.nuevaPartida();
     visitarComo('saibaman');
-    expect(partida.nivel()).toBe(3);
-    expect(component.aviso()?.titulo).toBe('¡VICTORIA!');
+    expect(navegar).toHaveBeenCalledWith(['/batalla']);
+    expect(partida.nodoPendiente()).not.toBeNull();
+  });
+
+  it('la cápsula de recuperación cura el daño al acabar el vídeo', () => {
+    const partida = TestBed.inject(PartidaService);
+    partida.nuevaPartida();
+    partida.guardarPs(5, 24);
+    visitarComo('recuperacion');
+    component.finVideo();
+    expect(partida.danoRecibido()).toBe(0);
   });
 
   it('al reunir las 7 bolas, cerrar el aviso lleva a pedir el deseo', () => {
