@@ -9,7 +9,6 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { INFO_NODOS, InfoNodo } from '../../core/data/nodos';
-import { NIVELES_ENTRENAMIENTO } from '../../core/data/progreso';
 import { MapaGenerado, NodoMapa } from '../../core/models/mapa.model';
 import { Personaje } from '../../core/models/personaje.model';
 import { DatosService } from '../../core/services/datos.service';
@@ -153,7 +152,8 @@ export class MapaComponent {
         this.video.set(VIDEO_RECUPERACION);
         break;
       case 'entrenamiento':
-        this.entrenar();
+        // La pantalla de entrenamiento sortea un minijuego y sube de nivel.
+        this.router.navigate(['/entrenamiento']);
         break;
       case 'saibaman':
       case 'minijefe':
@@ -202,18 +202,6 @@ export class MapaComponent {
   // ---------------------------------------------------------------
   // EVENTOS DE LOS NODOS
   // ---------------------------------------------------------------
-
-  /** Nodo de entrenamiento: sube un nivel. */
-  private entrenar(): void {
-    const subidos = this.partida.subirNiveles(NIVELES_ENTRENAMIENTO);
-    let texto: string;
-    if (subidos > 0) {
-      texto = 'Has entrenado duro: subes a Nv. ' + this.nivel() + '.';
-    } else {
-      texto = 'Ya estás en el nivel máximo.';
-    }
-    this.aviso.set({ titulo: 'ENTRENAMIENTO', lineas: [texto] });
-  }
 
   /** Nodo de evolución de habilidad: la técnica sube al siguiente nivel (1 → 2 → 3). */
   private evolucionar(): void {

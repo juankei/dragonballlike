@@ -1,0 +1,79 @@
+$borde: #1f1f1f;
+$crema: #e8e4d4;
+
+.entrenamiento {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 70px 16px 40px;
+  box-sizing: border-box;
+  font-family: 'Press Start 2P', monospace;
+  text-align: center;
+}
+
+.titulo {
+  margin: 0 0 14px;
+  font-size: clamp(16px, 2.2vw, 24px);
+  color: #fde047;
+  text-shadow: 3px 3px 0 #b45309, -2px -2px 0 $borde, 2px -2px 0 $borde, -2px 2px 0 $borde, 2px 2px 0 $borde;
+}
+
+.subtitulo {
+  margin: 0 0 16px;
+  font-size: 10px;
+  color: #cbd5e1;
+  text-shadow: 2px 2px 0 $borde;
+}
+
+// Tarjeta con las instrucciones del minijuego que ha tocado.
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(360px, 100%);
+  margin-top: 30px;
+  padding: 28px 22px 24px;
+  box-sizing: border-box;
+  color: $borde;
+  background: $crema;
+  border: 3px solid $borde;
+  box-shadow: 6px 6px 0 $borde;
+  animation: entrar 0.25s ease-out;
+
+  img { width: 64px; height: 64px; object-fit: contain; image-rendering: pixelated; }
+  strong { font-size: 11px; line-height: 1.6; color: #c2410c; }
+  p { margin: 0; font-size: 8px; line-height: 1.9; color: #44403c; }
+}
+
+@keyframes entrar {
+  from { transform: scale(0.85); opacity: 0; }
+}
+
+// Cuántos niveles da cada resultado.
+.reglas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 7px;
+  line-height: 2.2;
+
+  li:nth-child(1) { color: #15803d; }
+  li:nth-child(2) { color: #a16207; }
+  li:nth-child(3) { color: #b91c1c; }
+}
+
+.btn {
+  padding: 12px 18px;
+  font: inherit;
+  font-size: 10px;
+  color: #fff;
+  background: #c2410c;
+  border: 3px solid $borde;
+  box-shadow: 4px 4px 0 $borde;
+
+  &:hover, &:focus-visible { background: #ea580c; outline: none; }
+  &:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 $borde; }
+}

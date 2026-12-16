@@ -78,12 +78,15 @@ describe('MapaComponent', () => {
     component.visitar({ ...nodo, tipo: tipo });
   }
 
-  it('el entrenamiento sube un nivel', () => {
+  it('el entrenamiento lleva a la pantalla de minijuegos', () => {
     const partida = TestBed.inject(PartidaService);
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate');
     partida.nuevaPartida();
     visitarComo('entrenamiento');
-    expect(partida.nivel()).toBe(2);
-    expect(component.aviso()?.titulo).toBe('ENTRENAMIENTO');
+    expect(navegar).toHaveBeenCalledWith(['/entrenamiento']);
+    expect(partida.nodoPendiente()).not.toBeNull();
+    // El nivel se sube al terminar el minijuego, no al entrar.
+    expect(partida.nivel()).toBe(1);
   });
 
   it('los nodos de combate llevan a la pantalla de batalla', () => {
@@ -109,7 +112,7 @@ describe('MapaComponent', () => {
     const navegar = vi.spyOn(TestBed.inject(Router), 'navigate');
     partida.nuevaPartida();
     for (let i = 0; i < 7; i++) partida.conseguirBola();
-    visitarComo('entrenamiento');
+    visitarComo('saibaman');
     component.cerrarAviso();
     expect(navegar).toHaveBeenCalledWith(['/deseo']);
     expect(partida.nodoPendiente()).not.toBeNull();

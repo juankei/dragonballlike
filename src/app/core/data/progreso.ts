@@ -20,8 +20,31 @@ export const CRECIMIENTO_POR_NIVEL = 0.12;
 /** Nivel máximo de la técnica (1 = básica, 3 = definitiva). */
 export const NIVEL_HABILIDAD_MAXIMO = 3;
 
-/** Niveles que sube el nodo de entrenamiento. */
-export const NIVELES_ENTRENAMIENTO = 1;
+/** Minijuegos del nodo de entrenamiento. */
+export type TipoMinijuego = 'golpe' | 'esquivar' | 'combo' | 'ki';
+
+/**
+ * Nota mínima (de 0 a 1) de cada minijuego de entrenamiento para subir
+ * 2 niveles ("dos") o 1 nivel ("uno"). Por debajo de "uno" no se sube nada.
+ */
+export const NIVELES_ENTRENAMIENTO: Record<TipoMinijuego, { dos: number; uno: number }> = {
+  golpe: { dos: 1, uno: 0.5 }, //    3/3 → 2 · 2/3 → 1 · 1/3 o 0/3 → 0
+  esquivar: { dos: 1, uno: 0.5 }, // 10/10 → 2 · 5-9 → 1 · 0-4 → 0
+  combo: { dos: 1, uno: 0.5 }, //    12/12 → 2 · 6-11 → 1 · 0-5 → 0
+  ki: { dos: 0.9, uno: 0.5 }, //     90-100 % → 2 · 50-89 % → 1 · menos de 50 % → 0
+};
+
+/** Niveles que sube un minijuego de entrenamiento con la nota "nota". */
+export function nivelesEntrenamiento(tipo: TipoMinijuego, nota: number): number {
+  const regla = NIVELES_ENTRENAMIENTO[tipo];
+  if (nota >= regla.dos) {
+    return 2;
+  }
+  if (nota >= regla.uno) {
+    return 1;
+  }
+  return 0;
+}
 
 /** Lo que se gana al vencer un combate. */
 export interface RecompensaCombate {
