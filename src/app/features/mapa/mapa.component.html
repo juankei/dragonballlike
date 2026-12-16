@@ -9,7 +9,7 @@
           <app-sprite [animacion]="p.animaciones['idle']" [escala]="1" />
         </div>
         <strong>{{ p.nombre }}</strong>
-        <small>Nv. {{ p.nivel + nivelesGanados() }}</small>
+        <small>Nv. {{ nivel() }}</small>
         <span class="ps"><i></i></span>
       </div>
     }
@@ -76,9 +76,14 @@
       </div>
     }
 
-    @if (enObras(); as info) {
-      <app-aviso titulo="WORK IN PROGRESS" boton="CONTINUAR" (cerrar)="cerrarAviso()">
-        <b>{{ info.nombre }}</b> todavía está en construcción.
+    @if (aviso(); as a) {
+      <app-aviso [titulo]="a.titulo" boton="CONTINUAR" (cerrar)="cerrarAviso()">
+        @for (linea of a.lineas; track $index) {
+          <span class="linea">{{ linea }}</span>
+        }
+        @if (a.bola) {
+          <img class="bola" [src]="'images/bolas/' + a.bola + '.png'" alt="" />
+        }
       </app-aviso>
     }
   </section>

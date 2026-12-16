@@ -9,6 +9,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { INFO_NODOS, InfoNodo } from '../../core/data/nodos';
+import { NIVELES_ENTRENAMIENTO } from '../../core/data/progreso';
 import { MapaGenerado, NodoMapa } from '../../core/models/mapa.model';
 import { Personaje } from '../../core/models/personaje.model';
 import { DatosService } from '../../core/services/datos.service';
@@ -33,6 +34,15 @@ interface Arista {
   x2: number;
   y2: number;
   estado: EstadoArista;
+}
+
+/** Ventanita que se enseña al llegar a un nodo (entrenamiento, combate, en obras...). */
+interface AvisoMapa {
+  titulo: string;
+  /** Cada texto va en su propia línea. */
+  lineas: string[];
+  /** Bola de Dragón conseguida (sus estrellas), o null si no hay ninguna. */
+  bola: number | null;
 }
 
 /** Fondos del mapa por mundo (de momento solo existe la Tierra). */
@@ -76,8 +86,8 @@ export class MapaComponent {
   readonly disponibles = computed(() => this.calcularDisponibles());
   /** Nodo donde está el jugador. */
   readonly nodoActual = computed(() => this.calcularNodoActual());
-  /** Niveles que ha ganado el personaje en esta partida (se suman a su nivel inicial). */
-  readonly nivelesGanados = this.partida.nivelesGanados;
+  /** Nivel del personaje en esta partida. */
+  readonly nivel = this.partida.nivel;
   /** Nodo de inicio (el único de la primera fila). */
   readonly inicio = computed(() => this.mapa().filas[0][0]);
 
@@ -99,8 +109,8 @@ export class MapaComponent {
   // ESTADO DE LA PANTALLA (signals)
   // ---------------------------------------------------------------
 
-  /** Aviso para los nodos cuyo evento todavía no está hecho (null = sin aviso). */
-  readonly enObras = signal<InfoNodo | null>(null);
+  /** Aviso que se enseña al llegar a un nodo (null = sin aviso). */
+  readonly aviso = signal<AvisoMapa | null>(null);
 
   /** Vídeo que se está reproduciendo a pantalla completa (null si no hay ninguno). */
   readonly video = signal<string | null>(null);
@@ -136,15 +146,35 @@ export class MapaComponent {
       case 'recuperacion':
         this.video.set(VIDEO_RECUPERACION);
         break;
+      case 'entrenamiento':
+        this.entrenar();
+        break;
+      case 'saibaman':
+      case 'minijefe':
+      case 'jefe':
+        this.combatir(n);
+        break;
       default:
         // El resto de eventos aún no existen: se muestra el aviso "en obras".
-        this.enObras.set(INFO_NODOS[n.tipo]);
+        this.aviso.set({
+          titulo: 'WORK IN PROGRESS',
+          lineas: [INFO_NODOS[n.tipo].nombre + ' todavía está en construcción.'],
+          bola: null,
+        });
     }
   }
 
-  /** Cierra el aviso "en obras" y da el evento del nodo por terminado. */
+  /**
+   * Cierra el aviso y da el evento del nodo por terminado.
+   * Si el jugador acaba de reunir las 7 Bolas de Dragón, va a pedir el deseo
+   * (el evento se termina allí).
+   */
   cerrarAviso(): void {
-    this.enObras.set(null);
+    this.aviso.set(null);
+    if (this.partida.bolasCompletas()) {
+      this.router.navigate(['/deseo']);
+      return;
+    }
     this.partida.resolverEvento();
   }
 
@@ -158,6 +188,41 @@ export class MapaComponent {
   /** Vuelve a la pantalla de mundos. */
   atras(): void {
     this.router.navigate(['/mundos']);
+  }
+
+  // ---------------------------------------------------------------
+  // EVENTOS DE LOS NODOS
+  // ---------------------------------------------------------------
+
+  /** Nodo de entrenamiento: sube un nivel. */
+  private entrenar(): void {
+    const subidos = this.partida.subirNiveles(NIVELES_ENTRENAMIENTO);
+    let texto: string;
+    if (subidos > 0) {
+      texto = 'Has entrenado duro: subes a Nv. ' + this.nivel() + '.';
+    } else {
+      texto = 'Ya estás en el nivel máximo.';
+    }
+    this.aviso.set({ titulo: 'ENTRENAMIENTO', lineas: [texto], bola: null });
+  }
+
+  /**
+   * Nodo de combate (Saibaman, Nappa o Vegeta).
+   * TODO: cuando exista la pantalla de batalla, ir a /batalla y dar la
+   * recompensa solo si el jugador gana. De momento se gana siempre.
+   */
+  private combatir(n: NodoMapa): void {
+    const resultado = this.partida.ganarCombate(n.tipo);
+
+    const lineas: string[] = [];
+    lineas.push('Combate contra ' + INFO_NODOS[n.tipo].nombre + ' en construcción: de momento ganas siempre.');
+    if (resultado.niveles > 0) {
+      lineas.push('Subes ' + resultado.niveles + ' niveles: ahora eres Nv. ' + this.nivel() + '.');
+    }
+    if (resultado.bola !== null) {
+      lineas.push('¡Ha soltado la Bola de Dragón de ' + resultado.bola + ' estrellas!');
+    }
+    this.aviso.set({ titulo: '¡VICTORIA!', lineas: lineas, bola: resultado.bola });
   }
 
   // ---------------------------------------------------------------

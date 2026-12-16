@@ -8,13 +8,16 @@
 import { Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { NIVEL_INICIAL } from '../../core/data/progreso';
 import { Animacion, Personaje, Stats } from '../../core/models/personaje.model';
 import { DatosService } from '../../core/services/datos.service';
 import { PartidaService } from '../../core/services/partida.service';
 import { SpriteComponent } from '../../shared/components/sprite/sprite.component';
 
-/** Valor de una estadística que llena su barra al 100 %. */
+/** Valor de ATQ o VEL que llena su barra al 100 %. */
 const STAT_MAX = 20;
+/** Valor de PS que llena su barra al 100 % (los PS son números más grandes). */
+const PS_MAX = 35;
 
 @Component({
   imports: [SpriteComponent],
@@ -53,15 +56,16 @@ export class SeleccionPersonaje {
   /**
    * Estadísticas que se muestran en la tarjeta, en este orden.
    * "keyof Stats" significa: el nombre de una de las propiedades de Stats
-   * ('ps', 'ataque', 'ki', 'defensa' o 'velocidad').
+   * ('ps', 'ataque' o 'velocidad'). "maximo" es el valor que llena la barra.
    */
-  readonly stats: { clave: keyof Stats; etiqueta: string }[] = [
-    { clave: 'ataque', etiqueta: 'ATQ' },
-    { clave: 'ki', etiqueta: 'KI' },
-    { clave: 'defensa', etiqueta: 'DEF' },
-    { clave: 'velocidad', etiqueta: 'VEL' },
-    { clave: 'ps', etiqueta: 'PS' },
+  readonly stats: { clave: keyof Stats; etiqueta: string; maximo: number }[] = [
+    { clave: 'ataque', etiqueta: 'ATQ', maximo: STAT_MAX },
+    { clave: 'velocidad', etiqueta: 'VEL', maximo: STAT_MAX },
+    { clave: 'ps', etiqueta: 'PS', maximo: PS_MAX },
   ];
+
+  /** Nivel con el que empiezan todos los personajes. */
+  readonly nivelInicial = NIVEL_INICIAL;
 
   /** Animación que se dibuja: la del ataque si está en acción, si no la de reposo ("idle"). */
   animacionDe(p: Personaje): Animacion {
@@ -72,8 +76,8 @@ export class SeleccionPersonaje {
   }
 
   /** Ancho (en %) de la barra de una estadística. Nunca pasa de 100. */
-  porcentaje(valor: number): number {
-    return Math.min(100, (valor / STAT_MAX) * 100);
+  porcentaje(valor: number, maximo: number): number {
+    return Math.min(100, (valor / maximo) * 100);
   }
 
   /**

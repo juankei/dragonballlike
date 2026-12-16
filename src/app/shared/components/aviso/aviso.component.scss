@@ -20,6 +20,10 @@ $borde: #1f1f1f;
   h3 { margin: 0 0 12px; font-size: 11px; color: #c2410c; }
   p { margin: 0 0 16px; font-size: 7px; line-height: 1.8; color: #57534e; }
   ::ng-deep b { color: $borde; }
+  // Contenido en varias líneas (p. ej. los avisos del mapa).
+  ::ng-deep .linea { display: block; }
+  ::ng-deep .linea + .linea { margin-top: 8px; }
+  ::ng-deep img.bola { display: block; width: 30px; margin: 10px auto 0; image-rendering: pixelated; }
 
   button {
     padding: 10px 18px;

@@ -38,20 +38,18 @@ export interface Movimiento {
   potencia: number;
   /** Probabilidad de acertar. */
   precision: number;
-  /** Cuánto ki gasta usarlo. */
-  costeKi: number;
   /** Clave dentro de Personaje.animaciones que se reproduce al usarlo. */
   animacion: string;
   descripcion: string;
 }
 
-/** Estadísticas de combate. */
+/** Estadísticas de combate (en el nivel 1). */
 export interface Stats {
-  /** Puntos de salud. */
+  /** Puntos de salud: cuánto daño aguanta antes de caer. */
   ps: number;
+  /** Daño que hace con cada golpe o técnica. */
   ataque: number;
-  ki: number;
-  defensa: number;
+  /** Decide quién ataca primero en cada turno. */
   velocidad: number;
 }
 
@@ -60,7 +58,6 @@ export interface Personaje {
   nombre: string;
   raza: string;
   clase: string;
-  nivel: number;
   /** Estrellas de la bola de dragón que acompaña a la tarjeta. */
   estrellas: number;
   /** Color principal del personaje (para la tarjeta). */

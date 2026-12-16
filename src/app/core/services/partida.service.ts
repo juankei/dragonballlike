@@ -6,11 +6,23 @@
 // =====================================================================
 
 import { Service, computed, inject, signal } from '@angular/core';
-import { MapaGenerado } from '../models/mapa.model';
-import { MapaService } from './mapa.service';
+import { NIVEL_INICIAL, NIVEL_MAXIMO, RECOMPENSAS_COMBATE } from '../data/progreso';
+import { MapaGenerado, TipoNodo } from '../models/mapa.model';
+import { Aleatorio, MapaService } from './mapa.service';
 
 /** Zenis con los que empieza cada partida. */
 export const ZENIS_INICIALES = 100;
+
+/** Cuántas Bolas de Dragón hay que reunir para pedir un deseo. */
+export const TOTAL_BOLAS = 7;
+
+/** Lo que ha pasado al ganar un combate (para contárselo al jugador). */
+export interface ResultadoCombate {
+  /** Niveles que ha subido de verdad (menos si ha llegado al nivel máximo). */
+  niveles: number;
+  /** Bola de Dragón que ha soltado el enemigo (sus estrellas), o null si ninguna. */
+  bola: number | null;
+}
 
 /** Estado de la partida en curso. */
 @Service()
@@ -46,16 +58,15 @@ export class PartidaService {
 
   /** Ids de los objetos de la bolsa (se pueden repetir). */
   readonly inventario = signal<string[]>([]);
-  /** Bolas de Dragón conseguidas (1 a 7). */
+  /** Bolas de Dragón conseguidas (sus estrellas, de 1 a 7). */
   readonly bolasDragon = signal<number[]>([]);
+  /** true cuando se han reunido las 7 Bolas de Dragón (toca pedir un deseo). */
+  readonly bolasCompletas = computed(() => this.bolasDragon().length >= TOTAL_BOLAS);
 
   /** Dinero de la partida (zenis). */
   readonly zenis = signal(ZENIS_INICIALES);
-  /**
-   * Niveles que ha ganado el personaje en esta partida.
-   * El nivel que se muestra es el de personajes.json más estos niveles.
-   */
-  readonly nivelesGanados = signal(0);
+  /** Nivel del personaje en esta partida (de NIVEL_INICIAL a NIVEL_MAXIMO). */
+  readonly nivel = signal(NIVEL_INICIAL);
 
   // ---------------------------------------------------------------
   // MÉTODOS
@@ -71,7 +82,7 @@ export class PartidaService {
     this.inventario.set([]);
     this.bolasDragon.set([]);
     this.zenis.set(ZENIS_INICIALES);
-    this.nivelesGanados.set(0);
+    this.nivel.set(NIVEL_INICIAL);
   }
 
   /** Si no hay partida en curso (o es de otro mundo), crea una. */
@@ -128,9 +139,65 @@ export class PartidaService {
     this.zenis.update((actuales) => actuales + cantidad);
   }
 
-  /** Sube de nivel al personaje "cantidad" niveles. */
-  subirNiveles(cantidad: number): void {
-    this.nivelesGanados.update((actuales) => actuales + cantidad);
+  /**
+   * Sube de nivel al personaje "cantidad" niveles, sin pasar de NIVEL_MAXIMO.
+   * Devuelve cuántos niveles ha subido de verdad.
+   */
+  subirNiveles(cantidad: number): number {
+    const antes = this.nivel();
+    // Math.min se queda con el más pequeño de los dos: así nunca pasa del máximo.
+    const despues = Math.min(NIVEL_MAXIMO, antes + cantidad);
+    this.nivel.set(despues);
+    return despues - antes;
+  }
+
+  /**
+   * El jugador ha ganado el combate del nodo de tipo "tipo" (saibaman, minijefe o jefe):
+   * sube los niveles de la recompensa y puede que el enemigo suelte una Bola de Dragón.
+   * Si no se pasa "rnd", se usa Math.random (en los tests se usa otro para controlar el azar).
+   */
+  ganarCombate(tipo: TipoNodo, rnd: Aleatorio = Math.random): ResultadoCombate {
+    const recompensa = RECOMPENSAS_COMBATE[tipo];
+    if (recompensa === undefined) {
+      return { niveles: 0, bola: null }; // no es un nodo de combate
+    }
+
+    const niveles = this.subirNiveles(recompensa.niveles);
+
+    let bola: number | null = null;
+    if (rnd() < recompensa.probBola) {
+      bola = this.conseguirBola(rnd);
+    }
+    return { niveles: niveles, bola: bola };
+  }
+
+  /**
+   * Da al jugador una Bola de Dragón al azar de las que le faltan.
+   * Devuelve sus estrellas, o null si ya las tenía todas.
+   */
+  conseguirBola(rnd: Aleatorio = Math.random): number | null {
+    // Apuntar qué bolas faltan (de 1 a 7 estrellas).
+    const tiene = this.bolasDragon();
+    const faltan: number[] = [];
+    for (let estrellas = 1; estrellas <= TOTAL_BOLAS; estrellas++) {
+      if (!tiene.includes(estrellas)) {
+        faltan.push(estrellas);
+      }
+    }
+    if (faltan.length === 0) {
+      return null;
+    }
+
+    const bola = faltan[Math.floor(rnd() * faltan.length)];
+    const nuevasBolas = tiene.slice();
+    nuevasBolas.push(bola);
+    this.bolasDragon.set(nuevasBolas);
+    return bola;
+  }
+
+  /** Tras pedir el deseo con las 7 bolas, se dispersan: el jugador se queda sin ninguna. */
+  vaciarBolas(): void {
+    this.bolasDragon.set([]);
   }
 
   /** Devuelve el último nodo del recorrido, o null si el recorrido está vacío. */
