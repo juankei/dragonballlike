@@ -35,7 +35,7 @@ describe('MapaComponent', () => {
     expect(partida.actual()).toBe(nodo.id);
     expect(partida.nodoPendiente()).toBe(nodo.id);
     expect(component.video()).toBe('video/heal.mp4');
-    expect(component.enObras()).toBeNull();
+    expect(component.aviso()).toBeNull();
 
     component.finVideo();
     expect(component.video()).toBeNull();
@@ -65,8 +65,43 @@ describe('MapaComponent', () => {
     partida.nuevaPartida();
     const siguiente = partida.mapa()!.nodos[partida.mapa()!.nodos[partida.actual()!].hijos[0]];
     component.visitar({ ...siguiente, tipo: 'tienda' });
-    expect(component.enObras()?.nombre).toBe('Capsule Corp.');
+    expect(component.aviso()?.titulo).toBe('WORK IN PROGRESS');
+    expect(component.aviso()?.lineas[0]).toContain('Capsule Corp.');
     component.cerrarAviso();
     expect(partida.nodoPendiente()).toBeNull();
+  });
+
+  /** Mueve al jugador al primer hijo del nodo actual, haciéndolo del tipo indicado. */
+  function visitarComo(tipo: NodoMapa['tipo']): void {
+    const partida = TestBed.inject(PartidaService);
+    const nodo = partida.mapa()!.nodos[partida.mapa()!.nodos[partida.actual()!].hijos[0]];
+    component.visitar({ ...nodo, tipo: tipo });
+  }
+
+  it('el entrenamiento sube un nivel', () => {
+    const partida = TestBed.inject(PartidaService);
+    partida.nuevaPartida();
+    visitarComo('entrenamiento');
+    expect(partida.nivel()).toBe(2);
+    expect(component.aviso()?.titulo).toBe('ENTRENAMIENTO');
+  });
+
+  it('ganar a un Saibaman sube dos niveles', () => {
+    const partida = TestBed.inject(PartidaService);
+    partida.nuevaPartida();
+    visitarComo('saibaman');
+    expect(partida.nivel()).toBe(3);
+    expect(component.aviso()?.titulo).toBe('¡VICTORIA!');
+  });
+
+  it('al reunir las 7 bolas, cerrar el aviso lleva a pedir el deseo', () => {
+    const partida = TestBed.inject(PartidaService);
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate');
+    partida.nuevaPartida();
+    for (let i = 0; i < 7; i++) partida.conseguirBola();
+    visitarComo('entrenamiento');
+    component.cerrarAviso();
+    expect(navegar).toHaveBeenCalledWith(['/deseo']);
+    expect(partida.nodoPendiente()).not.toBeNull();
   });
 });

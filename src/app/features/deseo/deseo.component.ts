@@ -41,6 +41,11 @@ export class DeseoComponent {
   readonly video = signal<string | null>(VIDEO_DESEO);
   /** Lo que ha concedido Shenron (null = todavía no se ha elegido deseo). */
   readonly premio = signal<string | null>(null);
+  /**
+   * true si se ha llegado aquí por reunir las 7 Bolas de Dragón
+   * (y no por el nodo de Bolas de Dragón del mapa).
+   */
+  readonly porLasSiete = this.partida.bolasCompletas();
 
   constructor() {
     // Solo se llega aquí desde el nodo de las Bolas de Dragón del mapa.
@@ -78,10 +83,12 @@ export class DeseoComponent {
         this.partida.anadirZenis(d.cantidad);
         this.premio.set(d.cantidad + ' zenis');
         break;
-      case 'niveles':
-        this.partida.subirNiveles(d.cantidad);
-        this.premio.set(d.cantidad + ' niveles');
+      case 'niveles': {
+        // subirNiveles() devuelve los niveles que ha subido de verdad (no pasa de 100).
+        const subidos = this.partida.subirNiveles(d.cantidad);
+        this.premio.set(subidos + ' niveles (Nv. ' + this.partida.nivel() + ')');
         break;
+      }
       case 'objeto':
         // TODO: más adelante este deseo dará algo mejor que un objeto al azar.
         this.premio.set(this.darObjetosAlAzar(d.cantidad));
@@ -91,6 +98,10 @@ export class DeseoComponent {
 
   /** Da el evento por terminado y vuelve al mapa. */
   volver(): void {
+    // Tras el deseo, las 7 Bolas de Dragón se dispersan por el mundo.
+    if (this.porLasSiete) {
+      this.partida.vaciarBolas();
+    }
     this.partida.resolverEvento();
     this.router.navigate(['/mapa']);
   }

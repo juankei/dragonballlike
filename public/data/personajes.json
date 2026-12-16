@@ -4,14 +4,11 @@
     "nombre": "Goku",
     "raza": "SAIYAN",
     "clase": "EQUILIBRADO",
-    "nivel": 5,
     "estrellas": 4,
     "color": "#f97316",
     "stats": {
-      "ps": 22,
+      "ps": 24,
       "ataque": 12,
-      "ki": 12,
-      "defensa": 10,
       "velocidad": 12
     },
     "movimientoInicial": {
@@ -20,7 +17,6 @@
       "categoria": "KI",
       "potencia": 50,
       "precision": 100,
-      "costeKi": 20,
       "animacion": "ataque",
       "descripcion": "La onda de energía de la Escuela Tortuga."
     },
@@ -172,15 +168,12 @@
     "nombre": "Vegeta",
     "raza": "SAIYAN",
     "clase": "OFENSIVO",
-    "nivel": 5,
     "estrellas": 2,
     "color": "#2563eb",
     "stats": {
-      "ps": 20,
-      "ataque": 14,
-      "ki": 13,
-      "defensa": 9,
-      "velocidad": 11
+      "ps": 19,
+      "ataque": 16,
+      "velocidad": 15
     },
     "movimientoInicial": {
       "id": "galick-ho",
@@ -188,7 +181,6 @@
       "categoria": "KI",
       "potencia": 55,
       "precision": 95,
-      "costeKi": 25,
       "animacion": "ataque",
       "descripcion": "Una onda devastadora del príncipe de los Saiyans."
     },
@@ -370,15 +362,12 @@
     "nombre": "Piccolo",
     "raza": "NAMEKIANO",
     "clase": "DEFENSIVO",
-    "nivel": 5,
     "estrellas": 1,
     "color": "#16a34a",
     "stats": {
-      "ps": 24,
-      "ataque": 11,
-      "ki": 11,
-      "defensa": 13,
-      "velocidad": 9
+      "ps": 32,
+      "ataque": 10,
+      "velocidad": 8
     },
     "movimientoInicial": {
       "id": "onda-explosiva",
@@ -386,7 +375,6 @@
       "categoria": "KI",
       "potencia": 45,
       "precision": 100,
-      "costeKi": 15,
       "animacion": "ataque",
       "descripcion": "Una ráfaga de energía demoníaca lanzada con la palma."
     },

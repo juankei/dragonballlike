@@ -46,7 +46,16 @@ describe('DeseoComponent', () => {
   it('el deseo de ser más fuerte da niveles, y solo se puede pedir un deseo', () => {
     component.elegir(FUERZA);
     component.elegir(MILLONARIO);
-    expect(partida.nivelesGanados()).toBe(10);
+    expect(partida.nivel()).toBe(11);
     expect(partida.zenis()).toBe(100);
+  });
+
+  it('si se pide con las 7 bolas, se vacían al volver al mapa', () => {
+    for (let i = 0; i < 7; i++) partida.conseguirBola();
+    const conBolas = TestBed.createComponent(DeseoComponent).componentInstance;
+    expect(conBolas.porLasSiete).toBe(true);
+    conBolas.elegir(MILLONARIO);
+    conBolas.volver();
+    expect(partida.bolasDragon()).toEqual([]);
   });
 });

@@ -40,7 +40,7 @@
         </div>
 
         <h2 class="nombre">{{ p.nombre }}</h2>
-        <p class="nivel">Nv. {{ p.nivel }}</p>
+        <p class="nivel">Nv. {{ nivelInicial }}</p>
 
         <div class="etiquetas">
           <span class="etiqueta raza">{{ p.raza }}</span>
@@ -51,7 +51,7 @@
           @for (s of stats; track s.clave) {
             <li>
               <span>{{ s.etiqueta }}</span>
-              <span class="barra-stat"><i [style.width.%]="porcentaje(p.stats[s.clave])"></i></span>
+              <span class="barra-stat"><i [style.width.%]="porcentaje(p.stats[s.clave], s.maximo)"></i></span>
               <b>{{ p.stats[s.clave] }}</b>
             </li>
           }
@@ -69,7 +69,6 @@
               {{ mov.categoria === 'KI' ? 'KI' : 'FÍSICO' }}
             </span>
             <span class="dato">{{ mov.potencia }} POT</span>
-            <span class="dato">-{{ mov.costeKi }} KI</span>
           </div>
         </div>
       </article>

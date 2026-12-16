@@ -3,7 +3,11 @@
 } @else {
   <main class="deseo">
     <h1 class="titulo">¡Pide un deseo!</h1>
-    <p class="subtitulo">Shenron te concederá uno de estos deseos</p>
+    @if (porLasSiete) {
+      <p class="subtitulo">¡Has reunido las 7 Bolas de Dragón! Shenron te concederá un deseo</p>
+    } @else {
+      <p class="subtitulo">Shenron te concederá uno de estos deseos</p>
+    }
 
     <section class="opciones">
       @for (d of deseos(); track d.id) {
