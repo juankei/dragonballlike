@@ -1,0 +1,81 @@
+$borde: #1f1f1f;
+
+:host { display: block; }
+
+h2 { margin: 0 0 8px; font-size: 10px; color: #57534e; }
+p { margin: 0 0 14px; font-size: 7px; color: #78716c; }
+
+.bolas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 2px solid #d6d3d1;
+    border-radius: 50%;
+
+    img { width: 22px; image-rendering: pixelated; filter: grayscale(1); opacity: 0.25; }
+    &.conseguida { border-color: #f59e0b; }
+    &.conseguida img { filter: none; opacity: 1; }
+  }
+}
+
+// Bolsa de objetos
+.bolsa {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background: #f5f2e8;
+    border: 2px solid #d6d3d1;
+
+    &:hover, &:focus-visible { outline: none; border-color: $borde; }
+    &:hover .info,
+    &:focus-visible .info { display: block; }
+  }
+
+  img { width: 26px; height: 26px; object-fit: contain; image-rendering: pixelated; }
+
+  .cantidad {
+    position: absolute;
+    right: -3px;
+    bottom: -4px;
+    padding: 1px 2px;
+    font-size: 6px;
+    color: #fff;
+    background: $borde;
+  }
+
+  .info {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: -8px;
+    z-index: 5;
+    display: none;
+    width: 150px;
+    padding: 6px 7px;
+    font-size: 6px;
+    line-height: 1.7;
+    color: #fff;
+    background: #1c1917;
+    border: 2px solid #fde047;
+    pointer-events: none;
+
+    b { display: block; margin-bottom: 3px; color: #fde047; }
+  }
+}
+

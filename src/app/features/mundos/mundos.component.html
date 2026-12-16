@@ -1,0 +1,43 @@
+<main class="mundos">
+  <header class="barra">
+    <button class="btn-atras" (click)="atras()">ATRÁS</button>
+    <div class="titulo-barra">Rogueball</div>
+  </header>
+
+  <section class="lista">
+    @for (m of mundos(); track m.id) {
+      @let bloqueado = !m.desbloqueadoPorDefecto;
+      <article
+        class="mundo"
+        role="button"
+        [class.bloqueado]="bloqueado"
+        [attr.tabindex]="bloqueado ? -1 : 0"
+        [attr.aria-disabled]="bloqueado"
+        [attr.aria-label]="m.nombre + (bloqueado ? ' (bloqueado)' : '')"
+        (click)="entrar(m)"
+        (keydown.enter)="entrar(m)"
+        (keydown.space)="$event.preventDefault(); entrar(m)"
+      >
+        <div class="mundo-imagen" [style.background-image]="fondo(m)">
+          <div class="mundo-nombre">
+            <strong>{{ m.nombre }}</strong>
+            <small>{{ m.etiqueta }}</small>
+          </div>
+          @if (bloqueado) {
+            <img class="candado" src="images/candadoDB.png" alt="Bloqueado" />
+          }
+        </div>
+
+        <ul class="mundo-stats">
+          <li><span>Victorias</span><b>0</b></li>
+          <li><span>Personajes</span><b>0/{{ m.personajesTotal }}</b></li>
+        </ul>
+
+        <div class="mundo-logros">
+          <span>LOGROS</span>
+          <b>0/{{ m.logrosTotal }}</b>
+        </div>
+      </article>
+    }
+  </section>
+</main>

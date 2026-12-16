@@ -1,0 +1,639 @@
+[
+  {
+    "id": "radar-dragon",
+    "nombre": "Radar del Dragón",
+    "tipo": "equipable",
+    "descripcion": "Muestra en el mapa dónde están las Bolas de Dragón.",
+    "icono": "images/objetos/radar-dragon.png"
+  },
+  {
+    "id": "bollos-al-vapor",
+    "nombre": "Bollos al vapor",
+    "tipo": "usable",
+    "descripcion": "Una bandeja entera de bollos: recupera un 40% de los PS.",
+    "icono": "images/objetos/bollos-al-vapor.png"
+  },
+  {
+    "id": "mazo-madera",
+    "nombre": "Mazo de madera",
+    "tipo": "equipable",
+    "descripcion": "+10% de daño con los ataques físicos.",
+    "icono": "images/objetos/mazo-madera.png"
+  },
+  {
+    "id": "yelmo-espinas",
+    "nombre": "Yelmo de espinas",
+    "tipo": "equipable",
+    "descripcion": "Devuelve un 10% del daño físico recibido al atacante.",
+    "icono": "images/objetos/yelmo-espinas.png"
+  },
+  {
+    "id": "amuleto-pu",
+    "nombre": "Amuleto Pu",
+    "tipo": "equipable",
+    "descripcion": "Una vez por combate, evita un golpe que te dejaría K.O.",
+    "icono": "images/objetos/amuleto-pu.png"
+  },
+  {
+    "id": "antifaz-rojo",
+    "nombre": "Antifaz rojo",
+    "tipo": "equipable",
+    "descripcion": "+15% de probabilidad de golpe crítico.",
+    "icono": "images/objetos/antifaz-rojo.png"
+  },
+  {
+    "id": "figura-shenron",
+    "nombre": "Figura de Shenron",
+    "tipo": "equipable",
+    "descripcion": "Las Bolas de Dragón conceden un deseo extra.",
+    "icono": "images/objetos/figura-shenron.png"
+  },
+  {
+    "id": "camiseta-kamisama",
+    "nombre": "Camiseta de Kamisama",
+    "tipo": "equipable",
+    "descripcion": "+10% de defensa frente a los ataques de ki.",
+    "icono": "images/objetos/camiseta-kamisama.png"
+  },
+  {
+    "id": "suplemento-fuerza",
+    "nombre": "Suplemento de fuerza",
+    "tipo": "usable",
+    "descripcion": "Sube el ataque en 2 puntos de forma permanente.",
+    "icono": "images/objetos/suplemento-fuerza.png"
+  },
+  {
+    "id": "bola-cristal-baba",
+    "nombre": "Bola de cristal de Baba",
+    "tipo": "equipable",
+    "descripcion": "Revela qué hay en los nodos de la fila siguiente.",
+    "icono": "images/objetos/bola-cristal-baba.png"
+  },
+  {
+    "id": "botas-veloces",
+    "nombre": "Botas veloces",
+    "tipo": "equipable",
+    "descripcion": "+15% de velocidad: atacas antes en el combate.",
+    "icono": "images/objetos/botas-veloces.png"
+  },
+  {
+    "id": "zapatos-plomo",
+    "nombre": "Zapatos de plomo",
+    "tipo": "equipable",
+    "descripcion": "-10% de velocidad, pero entrenar da el doble de experiencia.",
+    "icono": "images/objetos/zapatos-plomo.png"
+  },
+  {
+    "id": "gi-pesado",
+    "nombre": "Gi pesado",
+    "tipo": "equipable",
+    "descripcion": "Entrenamiento extremo: +50% de experiencia, -1 de velocidad.",
+    "icono": "images/objetos/gi-pesado.png"
+  },
+  {
+    "id": "monedero",
+    "nombre": "Monedero",
+    "tipo": "equipable",
+    "descripcion": "Ganas un 20% más de zenis en cada combate.",
+    "icono": "images/objetos/monedero.png"
+  },
+  {
+    "id": "botas-viento",
+    "nombre": "Botas del viento",
+    "tipo": "equipable",
+    "descripcion": "+10% de esquivar los ataques enemigos.",
+    "icono": "images/objetos/botas-viento.png"
+  },
+  {
+    "id": "brazalete-relampago",
+    "nombre": "Brazalete relámpago",
+    "tipo": "equipable",
+    "descripcion": "Tu primer ataque de cada combate es siempre crítico.",
+    "icono": "images/objetos/brazalete-relampago.png"
+  },
+  {
+    "id": "cristales-energia",
+    "nombre": "Cristales de energía",
+    "tipo": "equipable",
+    "descripcion": "Empiezas cada combate con un 25% más de ki.",
+    "icono": "images/objetos/cristales-energia.png"
+  },
+  {
+    "id": "elixir-rojo",
+    "nombre": "Elixir rojo",
+    "tipo": "usable",
+    "descripcion": "Dobla tu ataque durante el siguiente combate.",
+    "icono": "images/objetos/elixir-rojo.png"
+  },
+  {
+    "id": "mapa-tesoro",
+    "nombre": "Mapa del tesoro",
+    "tipo": "usable",
+    "descripcion": "Convierte un nodo de entrenamiento cercano en un objeto.",
+    "icono": "images/objetos/mapa-tesoro.png"
+  },
+  {
+    "id": "detector-energia",
+    "nombre": "Detector de energía",
+    "tipo": "equipable",
+    "descripcion": "Muestra el nivel de poder de los rivales antes de luchar.",
+    "icono": "images/objetos/detector-energia.png"
+  },
+  {
+    "id": "colmillo-dinosaurio",
+    "nombre": "Colmillo de dinosaurio",
+    "tipo": "equipable",
+    "descripcion": "+8% de daño contra rivales más grandes que tú.",
+    "icono": "images/objetos/colmillo-dinosaurio.png"
+  },
+  {
+    "id": "tragaperras",
+    "nombre": "Máquina tragaperras",
+    "tipo": "usable",
+    "descripcion": "Tira de la palanca: puedes ganar muchos zenis... o ninguno.",
+    "icono": "images/objetos/tragaperras.png"
+  },
+  {
+    "id": "tragaperras-trucada",
+    "nombre": "Tragaperras trucada",
+    "tipo": "usable",
+    "descripcion": "Premio asegurado: entre 150 y 300 zenis.",
+    "icono": "images/objetos/tragaperras-trucada.png"
+  },
+  {
+    "id": "amuleto-cacahuete",
+    "nombre": "Amuleto cacahuete",
+    "tipo": "equipable",
+    "descripcion": "Recuperas un 5% de los PS al final de cada turno.",
+    "icono": "images/objetos/amuleto-cacahuete.png"
+  },
+  {
+    "id": "capsula-hogar",
+    "nombre": "Cápsula hogar",
+    "tipo": "usable",
+    "descripcion": "Descansa en tu casa portátil y recupera todos los PS.",
+    "icono": "images/objetos/capsula-hogar.png"
+  },
+  {
+    "id": "mascara-gas",
+    "nombre": "Máscara de gas",
+    "tipo": "equipable",
+    "descripcion": "Inmune al veneno y a los ataques de gas.",
+    "icono": "images/objetos/mascara-gas.png"
+  },
+  {
+    "id": "botas-tormenta",
+    "nombre": "Botas tormenta",
+    "tipo": "equipable",
+    "descripcion": "Tus patadas pueden paralizar al rival.",
+    "icono": "images/objetos/botas-tormenta.png"
+  },
+  {
+    "id": "traje-espacial",
+    "nombre": "Traje espacial",
+    "tipo": "equipable",
+    "descripcion": "+15% de defensa. Imprescindible fuera de la Tierra.",
+    "icono": "images/objetos/traje-espacial.png"
+  },
+  {
+    "id": "capa-piel",
+    "nombre": "Capa de piel",
+    "tipo": "equipable",
+    "descripcion": "Reduce un 10% todo el daño recibido.",
+    "icono": "images/objetos/capa-piel.png"
+  },
+  {
+    "id": "carta-galaxia",
+    "nombre": "Carta Galaxia",
+    "tipo": "usable",
+    "descripcion": "Lanza un ataque de ki al rival que ignora la defensa.",
+    "icono": "images/objetos/carta-galaxia.png"
+  },
+  {
+    "id": "carta-abismo",
+    "nombre": "Carta Abismo",
+    "tipo": "usable",
+    "descripcion": "Roba el 20% de los PS del rival.",
+    "icono": "images/objetos/carta-abismo.png"
+  },
+  {
+    "id": "carta-luna",
+    "nombre": "Carta Luna",
+    "tipo": "usable",
+    "descripcion": "Duerme al rival durante un turno.",
+    "icono": "images/objetos/carta-luna.png"
+  },
+  {
+    "id": "carta-trueno",
+    "nombre": "Carta Trueno",
+    "tipo": "usable",
+    "descripcion": "Paraliza al rival durante dos turnos.",
+    "icono": "images/objetos/carta-trueno.png"
+  },
+  {
+    "id": "carta-cristal",
+    "nombre": "Carta Cristal",
+    "tipo": "usable",
+    "descripcion": "Crea un escudo que bloquea el próximo ataque.",
+    "icono": "images/objetos/carta-cristal.png"
+  },
+  {
+    "id": "pergamino-sagrado",
+    "nombre": "Pergamino sagrado",
+    "tipo": "usable",
+    "descripcion": "Evoluciona tu técnica al siguiente nivel.",
+    "icono": "images/objetos/pergamino-sagrado.png"
+  },
+  {
+    "id": "zanahoria-magica",
+    "nombre": "Zanahoria mágica",
+    "tipo": "usable",
+    "descripcion": "Convierte al rival en zanahoria: pierde su próximo turno.",
+    "icono": "images/objetos/zanahoria-magica.png"
+  },
+  {
+    "id": "pocion-ps",
+    "nombre": "Bote de PS",
+    "tipo": "usable",
+    "descripcion": "Recupera 30 PS.",
+    "icono": "images/objetos/pocion-ps.png"
+  },
+  {
+    "id": "tonico-ki",
+    "nombre": "Tónico de ki",
+    "tipo": "usable",
+    "descripcion": "Recupera 30 de ki.",
+    "icono": "images/objetos/tonico-ki.png"
+  },
+  {
+    "id": "camara-gravedad",
+    "nombre": "Cámara de gravedad",
+    "tipo": "usable",
+    "descripcion": "Entrena a 100G: sube un nivel al instante.",
+    "icono": "images/objetos/camara-gravedad.png"
+  },
+  {
+    "id": "capsula-dorada",
+    "nombre": "Cápsula dorada",
+    "tipo": "usable",
+    "descripcion": "Una cápsula de lujo: contiene un objeto raro al azar.",
+    "icono": "images/objetos/capsula-dorada.png"
+  },
+  {
+    "id": "capsula-vehiculo",
+    "nombre": "Cápsula vehículo",
+    "tipo": "usable",
+    "descripcion": "Te permite saltar el siguiente nodo sin entrar en él.",
+    "icono": "images/objetos/capsula-vehiculo.png"
+  },
+  {
+    "id": "monedas-zeni",
+    "nombre": "Monedas de zeni",
+    "tipo": "usable",
+    "descripcion": "Un puñado de monedas: +50 zenis.",
+    "icono": "images/objetos/monedas-zeni.png"
+  },
+  {
+    "id": "fajo-zenis",
+    "nombre": "Fajo de zenis",
+    "tipo": "usable",
+    "descripcion": "Un buen fajo de billetes: +150 zenis.",
+    "icono": "images/objetos/fajo-zenis.png"
+  },
+  {
+    "id": "capsula-vida-c",
+    "nombre": "Cápsula de vida C",
+    "tipo": "usable",
+    "descripcion": "Recupera un 25% de los PS.",
+    "icono": "images/objetos/capsula-vida-c.png"
+  },
+  {
+    "id": "capsula-vida-b",
+    "nombre": "Cápsula de vida B",
+    "tipo": "usable",
+    "descripcion": "Recupera un 50% de los PS.",
+    "icono": "images/objetos/capsula-vida-b.png"
+  },
+  {
+    "id": "capsula-vida-a",
+    "nombre": "Cápsula de vida A",
+    "tipo": "usable",
+    "descripcion": "Recupera un 75% de los PS.",
+    "icono": "images/objetos/capsula-vida-a.png"
+  },
+  {
+    "id": "capsula-vida-s",
+    "nombre": "Cápsula de vida S",
+    "tipo": "usable",
+    "descripcion": "Recupera todos los PS.",
+    "icono": "images/objetos/capsula-vida-s.png"
+  },
+  {
+    "id": "capsula-ki-c",
+    "nombre": "Cápsula de ki C",
+    "tipo": "usable",
+    "descripcion": "Recupera un 25% del ki.",
+    "icono": "images/objetos/capsula-ki-c.png"
+  },
+  {
+    "id": "capsula-ki-b",
+    "nombre": "Cápsula de ki B",
+    "tipo": "usable",
+    "descripcion": "Recupera un 50% del ki.",
+    "icono": "images/objetos/capsula-ki-b.png"
+  },
+  {
+    "id": "capsula-ki-a",
+    "nombre": "Cápsula de ki A",
+    "tipo": "usable",
+    "descripcion": "Recupera un 75% del ki.",
+    "icono": "images/objetos/capsula-ki-a.png"
+  },
+  {
+    "id": "capsula-ki-s",
+    "nombre": "Cápsula de ki S",
+    "tipo": "usable",
+    "descripcion": "Recupera todo el ki.",
+    "icono": "images/objetos/capsula-ki-s.png"
+  },
+  {
+    "id": "manzana",
+    "nombre": "Manzana",
+    "tipo": "usable",
+    "descripcion": "Recupera 10 PS.",
+    "icono": "images/objetos/manzana.png"
+  },
+  {
+    "id": "bollo",
+    "nombre": "Bollo",
+    "tipo": "usable",
+    "descripcion": "Recupera 15 PS.",
+    "icono": "images/objetos/bollo.png"
+  },
+  {
+    "id": "saco-semillas",
+    "nombre": "Saco de semillas",
+    "tipo": "usable",
+    "descripcion": "Siembra y cosecha: recupera 20 PS después de cada combate.",
+    "icono": "images/objetos/saco-semillas.png"
+  },
+  {
+    "id": "melocoton",
+    "nombre": "Melocotón",
+    "tipo": "usable",
+    "descripcion": "Recupera 20 PS y 10 de ki.",
+    "icono": "images/objetos/melocoton.png"
+  },
+  {
+    "id": "ofuda-violeta",
+    "nombre": "Ofuda violeta",
+    "tipo": "usable",
+    "descripcion": "Talismán que baja la defensa del rival un turno.",
+    "icono": "images/objetos/ofuda-violeta.png"
+  },
+  {
+    "id": "ofuda-dorado",
+    "nombre": "Ofuda dorado",
+    "tipo": "usable",
+    "descripcion": "Talismán que sube tu ataque durante un turno.",
+    "icono": "images/objetos/ofuda-dorado.png"
+  },
+  {
+    "id": "ofuda-carmesi",
+    "nombre": "Ofuda carmesí",
+    "tipo": "usable",
+    "descripcion": "Talismán que quema al rival.",
+    "icono": "images/objetos/ofuda-carmesi.png"
+  },
+  {
+    "id": "ofuda-plateado",
+    "nombre": "Ofuda plateado",
+    "tipo": "usable",
+    "descripcion": "Talismán que cura cualquier estado alterado.",
+    "icono": "images/objetos/ofuda-plateado.png"
+  },
+  {
+    "id": "cinturon-negro",
+    "nombre": "Cinturón negro",
+    "tipo": "equipable",
+    "descripcion": "+10% de daño con golpes y patadas.",
+    "icono": "images/objetos/cinturon-negro.png"
+  },
+  {
+    "id": "capa-con-peso",
+    "nombre": "Capa con peso",
+    "tipo": "equipable",
+    "descripcion": "Como la de Piccolo: +1 de defensa, -1 de velocidad.",
+    "icono": "images/objetos/capa-con-peso.png"
+  },
+  {
+    "id": "tarjeta-azul",
+    "nombre": "Tarjeta azul",
+    "tipo": "equipable",
+    "descripcion": "Descuento del 10% en la Capsule Corp.",
+    "icono": "images/objetos/tarjeta-azul.png"
+  },
+  {
+    "id": "tarjeta-dorada",
+    "nombre": "Tarjeta dorada",
+    "tipo": "equipable",
+    "descripcion": "Descuento del 25% en la Capsule Corp.",
+    "icono": "images/objetos/tarjeta-dorada.png"
+  },
+  {
+    "id": "tarjeta-roja",
+    "nombre": "Tarjeta roja",
+    "tipo": "equipable",
+    "descripcion": "La tienda de la Capsule Corp. ofrece un objeto más.",
+    "icono": "images/objetos/tarjeta-roja.png"
+  },
+  {
+    "id": "tarjeta-verde",
+    "nombre": "Tarjeta verde",
+    "tipo": "equipable",
+    "descripcion": "Recibes 20 zenis cada vez que visitas un nodo.",
+    "icono": "images/objetos/tarjeta-verde.png"
+  },
+  {
+    "id": "pan-frito",
+    "nombre": "Pan frito",
+    "tipo": "usable",
+    "descripcion": "Recupera 25 PS. Recién hecho y crujiente.",
+    "icono": "images/objetos/pan-frito.png"
+  },
+  {
+    "id": "coche-capsula",
+    "nombre": "Coche cápsula",
+    "tipo": "usable",
+    "descripcion": "Te lleva directamente a la Capsule Corp. más cercana.",
+    "icono": "images/objetos/coche-capsula.png"
+  },
+  {
+    "id": "revista",
+    "nombre": "Revista",
+    "tipo": "usable",
+    "descripcion": "Una lectura que distrae al Maestro Roshi... y a algún rival.",
+    "icono": "images/objetos/revista.png"
+  },
+  {
+    "id": "collar-perlas",
+    "nombre": "Collar de perlas",
+    "tipo": "equipable",
+    "descripcion": "+15% de zenis al vender objetos.",
+    "icono": "images/objetos/collar-perlas.png"
+  },
+  {
+    "id": "roca-entrenamiento",
+    "nombre": "Roca de entrenamiento",
+    "tipo": "equipable",
+    "descripcion": "+1 de ataque cada vez que entrenas.",
+    "icono": "images/objetos/roca-entrenamiento.png"
+  },
+  {
+    "id": "radar-antiguo",
+    "nombre": "Radar antiguo",
+    "tipo": "equipable",
+    "descripcion": "Versión de bolsillo: detecta el nodo de Bolas de Dragón.",
+    "icono": "images/objetos/radar-antiguo.png"
+  },
+  {
+    "id": "scouter",
+    "nombre": "Scouter",
+    "tipo": "equipable",
+    "descripcion": "Mide el poder del rival y muestra sus puntos débiles.",
+    "icono": "images/objetos/scouter.png"
+  },
+  {
+    "id": "radio",
+    "nombre": "Radio",
+    "tipo": "equipable",
+    "descripcion": "Te avisa de qué tipo de nodo hay en cada camino.",
+    "icono": "images/objetos/radio.png"
+  },
+  {
+    "id": "detonador",
+    "nombre": "Detonador",
+    "tipo": "usable",
+    "descripcion": "Inflige 25 de daño al rival al instante.",
+    "icono": "images/objetos/detonador.png"
+  },
+  {
+    "id": "ojo-robot",
+    "nombre": "Ojo de robot",
+    "tipo": "equipable",
+    "descripcion": "+10% de precisión en todos tus ataques.",
+    "icono": "images/objetos/ojo-robot.png"
+  },
+  {
+    "id": "calculadora",
+    "nombre": "Calculadora",
+    "tipo": "equipable",
+    "descripcion": "Calcula el daño exacto de cada ataque antes de usarlo.",
+    "icono": "images/objetos/calculadora.png"
+  },
+  {
+    "id": "bidon-combustible",
+    "nombre": "Bidón de combustible",
+    "tipo": "usable",
+    "descripcion": "Potencia tus ataques de ki un 30% durante un combate.",
+    "icono": "images/objetos/bidon-combustible.png"
+  },
+  {
+    "id": "maza-pinchos",
+    "nombre": "Maza de pinchos",
+    "tipo": "equipable",
+    "descripcion": "+12% de daño físico. Pesada pero contundente.",
+    "icono": "images/objetos/maza-pinchos.png"
+  },
+  {
+    "id": "guantes-boxeo",
+    "nombre": "Guantes de boxeo",
+    "tipo": "equipable",
+    "descripcion": "Tus golpes pueden aturdir al rival.",
+    "icono": "images/objetos/guantes-boxeo.png"
+  },
+  {
+    "id": "arco-sagrado",
+    "nombre": "Arco sagrado",
+    "tipo": "equipable",
+    "descripcion": "Tus ataques de ki a distancia no pueden fallar.",
+    "icono": "images/objetos/arco-sagrado.png"
+  },
+  {
+    "id": "espada-z",
+    "nombre": "Espada Z",
+    "tipo": "equipable",
+    "descripcion": "+15% de daño físico. Dicen que esconde algo dentro...",
+    "icono": "images/objetos/espada-z.png"
+  },
+  {
+    "id": "baculo-sagrado",
+    "nombre": "Báculo sagrado",
+    "tipo": "equipable",
+    "descripcion": "El bastón que se alarga: atacas primero en cada combate.",
+    "icono": "images/objetos/baculo-sagrado.png"
+  },
+  {
+    "id": "abanico-basho",
+    "nombre": "Abanico Bashō",
+    "tipo": "usable",
+    "descripcion": "Una ráfaga de viento que aparta al rival un turno.",
+    "icono": "images/objetos/abanico-basho.png"
+  },
+  {
+    "id": "traje-saiyan",
+    "nombre": "Traje Saiyan",
+    "tipo": "equipable",
+    "descripcion": "+1 de defensa y +1 de velocidad.",
+    "icono": "images/objetos/traje-saiyan.png"
+  },
+  {
+    "id": "gi-tortuga",
+    "nombre": "Gi de la Tortuga",
+    "tipo": "equipable",
+    "descripcion": "El uniforme de Kame: +5% a todas las estadísticas.",
+    "icono": "images/objetos/gi-tortuga.png"
+  },
+  {
+    "id": "peto-blanco",
+    "nombre": "Peto blanco",
+    "tipo": "equipable",
+    "descripcion": "Armadura ligera: +2 de defensa.",
+    "icono": "images/objetos/peto-blanco.png"
+  },
+  {
+    "id": "abrigo-invierno",
+    "nombre": "Abrigo de invierno",
+    "tipo": "equipable",
+    "descripcion": "Reduce a la mitad el daño de los ataques de hielo.",
+    "icono": "images/objetos/abrigo-invierno.png"
+  },
+  {
+    "id": "planos-capsule",
+    "nombre": "Planos de la Capsule Corp.",
+    "tipo": "usable",
+    "descripcion": "Mejora un objeto equipado al siguiente nivel.",
+    "icono": "images/objetos/planos-capsule.png"
+  },
+  {
+    "id": "saco-arroz",
+    "nombre": "Saco de arroz",
+    "tipo": "usable",
+    "descripcion": "Comida para todo el equipo: recupera 50 PS.",
+    "icono": "images/objetos/saco-arroz.png"
+  },
+  {
+    "id": "libros-estudio",
+    "nombre": "Libros de estudio",
+    "tipo": "usable",
+    "descripcion": "Como Gohan: +1 de ki de forma permanente.",
+    "icono": "images/objetos/libros-estudio.png"
+  },
+  {
+    "id": "jarron-porcelana",
+    "nombre": "Jarrón de porcelana",
+    "tipo": "usable",
+    "descripcion": "Se puede vender por 200 zenis en la Capsule Corp.",
+    "icono": "images/objetos/jarron-porcelana.png"
+  }
+]

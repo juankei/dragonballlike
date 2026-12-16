@@ -1,0 +1,26 @@
+<main class="batalla">
+  <header class="aviso">
+    <p class="mensaje">{{ mensaje }}</p>
+    <button class="btn-continuar">CONTINUAR</button>
+  </header>
+
+  <section class="tablero">
+    <div class="panel panel-equipo">
+      <h2 class="panel-titulo">TU EQUIPO</h2>
+      <div class="tarjetas">
+        @for (h of huecosEquipo; track h) {
+          <article class="tarjeta"></article>
+        }
+      </div>
+    </div>
+
+    <div class="panel panel-rival">
+      <h2 class="panel-titulo">RIVAL</h2>
+      <div class="tarjetas">
+        @for (h of huecosRival; track h) {
+          <article class="tarjeta"></article>
+        }
+      </div>
+    </div>
+  </section>
+</main>

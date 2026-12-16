@@ -1,0 +1,4 @@
+<div class="overlay" role="dialog" aria-modal="true" aria-label="Vídeo">
+  <video #video [src]="src()" playsinline preload="auto" (ended)="cerrar()" (error)="cerrar()"></video>
+  <button type="button" class="btn-saltar" (click)="cerrar()">SALTAR ▶▶</button>
+</div>

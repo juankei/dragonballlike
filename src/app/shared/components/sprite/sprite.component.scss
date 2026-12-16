@@ -1,0 +1,18 @@
+:host {
+  position: relative;
+  display: block;
+  width: 0;
+  height: 0;
+}
+
+.sprite {
+  position: absolute;
+  background-repeat: repeat-x;
+  image-rendering: pixelated;
+  animation: reproducir var(--dur) steps(var(--n)) var(--rep);
+}
+
+@keyframes reproducir {
+  from { background-position-x: 0; }
+  to { background-position-x: var(--fin); }
+}

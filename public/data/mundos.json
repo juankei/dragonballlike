@@ -1,0 +1,52 @@
+[
+  {
+    "id": "tierra",
+    "nombre": "TIERRA",
+    "etiqueta": "PLANETA 1",
+    "imagen": "https://static.wikia.nocookie.net/dragonball/images/5/53/La_Tierra.png/revision/latest?cb=20120710190601&path-prefix=es",
+    "degradado": "linear-gradient(135deg, #16a34a, #0ea5e9)",
+    "desbloqueadoPorDefecto": true,
+    "personajesTotal": 12,
+    "logrosTotal": 20
+  },
+  {
+    "id": "namek",
+    "nombre": "NAMEK",
+    "etiqueta": "PLANETA 2",
+    "imagen": "https://static.wikia.nocookie.net/dragonball/images/4/43/NamekGreenPlanet.png/revision/latest?cb=20100731172310",
+    "degradado": "linear-gradient(135deg, #22c55e, #14b8a6)",
+    "desbloqueadoPorDefecto": false,
+    "personajesTotal": 10,
+    "logrosTotal": 20
+  },
+  {
+    "id": "kaio",
+    "nombre": "PLANETA KAIO",
+    "etiqueta": "PLANETA 3",
+    "imagen": "https://static.wikia.nocookie.net/dragonball/images/c/c5/Planetadaikaiosama.png/revision/latest?cb=20170402122202&path-prefix=es",
+    "degradado": "linear-gradient(135deg, #f59e0b, #fde68a)",
+    "desbloqueadoPorDefecto": false,
+    "personajesTotal": 10,
+    "logrosTotal": 20
+  },
+  {
+    "id": "vegeta",
+    "nombre": "PLANETA VEGETA",
+    "etiqueta": "PLANETA 4",
+    "imagen": "https://static.wikia.nocookie.net/dragonball/images/8/8a/Planeta_Vegeta_en_Dragon_Ball_Super_Broly.png/revision/latest/scale-to-width-down/1000?cb=20200825035935&path-prefix=es",
+    "degradado": "linear-gradient(135deg, #b91c1c, #f97316)",
+    "desbloqueadoPorDefecto": false,
+    "personajesTotal": 10,
+    "logrosTotal": 20
+  },
+  {
+    "id": "yardrat",
+    "nombre": "YARDRAT",
+    "etiqueta": "PLANETA 5",
+    "imagen": "https://static.wikia.nocookie.net/dragonball/images/b/b1/PlanetYardrat.png/revision/latest?cb=20100103162456&path-prefix=es",
+    "degradado": "linear-gradient(135deg, #7c3aed, #ec4899)",
+    "desbloqueadoPorDefecto": false,
+    "personajesTotal": 10,
+    "logrosTotal": 20
+  }
+]
