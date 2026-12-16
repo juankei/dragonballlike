@@ -22,7 +22,8 @@ export const ZONA_POR_RUTA: Record<string, ZonaMusica> = {
   mapa: 'mapa',
   objeto: 'mapa',
   deseo: 'mapa',
+  entrenamiento: 'mapa',
 };
 
 /** Volumen de la música (0 a 1). */
-export const VOLUMEN_MUSICA = 0.4;
+export const VOLUMEN_MUSICA = 0.2;
