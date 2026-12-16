@@ -1,0 +1,54 @@
+$borde: #1f1f1f;
+
+.caja {
+  width: 210px;
+  padding: 8px 10px 6px;
+  font-family: 'Press Start 2P', monospace;
+  color: $borde;
+  background: #e8e4d4;
+  border: 3px solid $borde;
+  box-shadow: 4px 4px 0 $borde;
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 9px;
+
+  span { font-size: 7px; color: #b45309; }
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.etiqueta { font-size: 7px; color: #c2410c; }
+
+.fondo {
+  flex: 1;
+  height: 8px;
+  background: #3f3f46;
+  border: 2px solid $borde;
+
+  i {
+    display: block;
+    height: 100%;
+    transition: width 0.5s steps(10), background 0.3s;
+  }
+
+  .verde { background: #22c55e; }
+  .amarillo { background: #facc15; }
+  .rojo { background: #ef4444; }
+}
+
+small {
+  display: block;
+  margin-top: 5px;
+  font-size: 7px;
+  text-align: right;
+  color: #57534e;
+}

@@ -24,7 +24,7 @@ describe('DeseoComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DeseoComponent],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([{ path: '**', children: [] }])],
     }).compileComponents();
 
     partida = TestBed.inject(PartidaService);
